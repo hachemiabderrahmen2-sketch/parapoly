@@ -13,8 +13,12 @@ app = FastAPI(
 # حل مشكلة CORS - يسمح لأي مصدر بالاتصال (للتطوير)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
+    allow_origins=[
+        "http://localhost:3000",      # للتطوير المحلي
+        "https://parapoly.vercel.app", # رابط الواجهة المستقبل (سنعرفه لاحقاً)
+        "https://parapoly-api.onrender.com" # رابط السيرفر نفسه
+    ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
