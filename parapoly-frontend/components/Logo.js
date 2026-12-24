@@ -1,31 +1,33 @@
 export default function Logo({ size = "md", showText = true }) {
-  const sizes = {
-    sm: "w-8 h-8",
-    md: "w-10 h-10",
-    lg: "w-14 h-14",
-    xl: "w-20 h-20",
+  // تحديد الأحجام بالبكسل بدقة
+  const sizes = { 
+    sm: 32, 
+    md: 40, 
+    lg: 56, 
+    xl: 72 
   };
-
-  const textSizes = {
-    sm: "text-lg",
-    md: "text-2xl",
-    lg: "text-3xl",
-    xl: "text-4xl",
-  };
+  
+  const s = sizes[size] || 40;
 
   return (
-    <div className="flex items-center gap-2.5">
-      {/* أيقونة الشعار */}
-      <svg width="100%" height="100%" viewBox="0 0 100 100" className={`${sizes[size]} shrink-0`}>
+    <div className="flex items-center gap-2.5 shrink-0">
+      {/* أيقونة الشعار - حجم ثابت ودقيق */}
+      <svg 
+        width={s} 
+        height={s} 
+        viewBox="0 0 100 100" 
+        className="block"
+        style={{ maxWidth: s, maxHeight: s }}
+      >
         <defs>
-          <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#1e40af" />
             <stop offset="55%" stopColor="#0891b2" />
             <stop offset="100%" stopColor="#059669" />
           </linearGradient>
         </defs>
         {/* خلفية دائرية */}
-        <circle cx="50" cy="50" r="46" fill="url(#lg1)" />
+        <circle cx="50" cy="50" r="46" fill="url(#logoBg)" />
         <circle cx="50" cy="50" r="46" fill="none" stroke="white" strokeOpacity="0.25" strokeWidth="2" />
         {/* حرف P أبيض واضح */}
         <path
@@ -39,8 +41,9 @@ export default function Logo({ size = "md", showText = true }) {
       {/* النص مع تدرج لوني */}
       {showText && (
         <span
-          className={`${textSizes[size]} font-extrabold tracking-tight`}
+          className="font-extrabold tracking-tight whitespace-nowrap"
           style={{
+            fontSize: size === "xl" ? "2rem" : size === "lg" ? "1.75rem" : size === "md" ? "1.5rem" : "1.1rem",
             backgroundImage: "linear-gradient(90deg, #1e40af, #0891b2, #059669)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
