@@ -16,7 +16,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",      # للتطوير المحلي
         "https://parapoly.vercel.app", # رابط الواجهة المستقبل (سنعرفه لاحقاً)
-        "https://parapoly-api.onrender.com" # رابط السيرفر نفسه
+        "https://parapoly.onrender.com" # رابط السيرفر نفسه
     ],
     allow_credentials=True,
     allow_methods=["*"],
