@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* خطوط عربية محسّنة */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* تحسين التمرير */
+html {
+  scroll-behavior: smooth;
+}
+
+/* إخفاء شريط التمرير الأفقي */
+body {
+  overflow-x: hidden;
+}
