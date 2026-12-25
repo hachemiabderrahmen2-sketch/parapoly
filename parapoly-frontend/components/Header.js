@@ -36,6 +36,9 @@ export default function Header() {
             <Link href="/products" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               المنتجات
             </Link>
+            <Link href="/request" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              طلب منتج
+            </Link>
 
             {isLoggedIn ? (
               <>
@@ -75,6 +78,7 @@ export default function Header() {
           <nav className="md:hidden mt-4 pb-4 space-y-3 border-t pt-4">
             <Link href="/" className="block text-gray-700 hover:text-blue-600">الرئيسية</Link>
             <Link href="/products" className="block text-gray-700 hover:text-blue-600">المنتجات</Link>
+            <Link href="/request" className="block text-gray-700 hover:text-blue-600">طلب منتج</Link>
             {isLoggedIn ? (
               <>
                 <Link href="/add-product" className="block text-blue-600 font-bold">+ إضافة منتج</Link>

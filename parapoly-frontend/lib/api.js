@@ -1,4 +1,3 @@
-// lib/api.js
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export function getToken() {
@@ -103,5 +102,37 @@ export async function fetchCurrentUser() {
   });
 
   if (!res.ok) throw new Error("فشل جلب بيانات المستخدم");
+  return res.json();
+}
+
+// ✅ طلب تنبيه عند توفر المنتج
+export async function notifyWhenAvailable(productId, email, phone = null) {
+  const res = await fetch(`${API_BASE_URL}/api/products/${productId}/notify-me`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, phone }),
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.detail || "فشل تسجيل التنبيه");
+  }
+
+  return res.json();
+}
+
+// ✅ طلب منتج مخصص (غير متوفر في المنصة)
+export async function requestCustomProduct(requestData) {
+  const res = await fetch(`${API_BASE_URL}/api/products/request-product`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(requestData),
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.detail || "فشل إرسال الطلب");
+  }
+
   return res.json();
 }

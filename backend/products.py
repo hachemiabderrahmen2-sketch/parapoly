@@ -78,7 +78,7 @@ async def get_all_products(db: AsyncSession = Depends(get_db)):
 
 
 # ==========================================
-# 3. جلب منتجات المستخدم الحالي (مسار ثابت - قبل الديناميكي)
+# 3. جلب منتجات المستخدم الحالي
 # ==========================================
 @router.get("/my-products", response_model=List[schemas.ProductResponse])
 async def get_my_products(
@@ -92,7 +92,7 @@ async def get_my_products(
 
 
 # ==========================================
-# 4. جلب منتج محدد (مسار ديناميكي - بعد الثابت)
+# 4. جلب منتج محدد
 # ==========================================
 @router.get("/{product_id}", response_model=schemas.ProductResponse)
 async def get_product_by_id(product_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
@@ -105,3 +105,62 @@ async def get_product_by_id(product_id: uuid.UUID, db: AsyncSession = Depends(ge
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="المنتج غير موجود")
 
     return product
+
+
+# ==========================================
+# 5. تنبيه التوفر (للمنتجات الموجودة لكن نفدت)
+# ==========================================
+@router.post("/{product_id}/notify-me", status_code=201)
+async def notify_when_available(
+    product_id: uuid.UUID,
+    alert_data: schemas.StockAlertCreate,
+    db: AsyncSession = Depends(get_db)
+):
+    # التحقق من وجود المنتج
+    result = await db.execute(
+        select(models.Product).where(models.Product.id == product_id)
+    )
+    product = result.scalar_one_or_none()
+
+    if not product:
+        raise HTTPException(status_code=404, detail="المنتج غير موجود")
+
+    # التحقق مما إذا كان المنتج متوفراً بالفعل
+    if product.is_available and product.stock_quantity > 0:
+        return {"message": "المنتج متاح حالياً! يمكنك شراؤه مباشرة."}
+
+    # إنشاء تنبيه جديد
+    new_alert = models.StockAlert(
+        product_id=product_id,
+        user_email=alert_data.email,
+        user_phone=alert_data.phone
+    )
+
+    db.add(new_alert)
+    await db.commit()
+
+    return {"message": "تم تسجيل طلبك بنجاح! سنعلمك فور توفر المنتج."}
+
+
+# ==========================================
+# 6. طلب منتج مخصص (للمنتجات غير المعروضة)
+# ==========================================
+@router.post("/request-product", status_code=201)
+async def request_custom_product(
+    request_data: schemas.ProductRequestCreate,
+    db: AsyncSession = Depends(get_db)
+):
+    new_request = models.ProductRequest(
+        requester_name=request_data.name,
+        requester_email=request_data.email,
+        requester_phone=request_data.phone,
+        product_name=request_data.product_name,
+        specifications=request_data.specifications,
+        target_price=request_data.target_price,
+        wilaya=request_data.wilaya
+    )
+
+    db.add(new_request)
+    await db.commit()
+
+    return {"message": "تم استلام طلبك! سيتواصل معك المقاولون المناسبون قريباً."}

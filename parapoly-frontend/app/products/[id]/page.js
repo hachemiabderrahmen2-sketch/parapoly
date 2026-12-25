@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import SmartImage from "@/components/SmartImage";
+import NotifyButton from "@/components/NotifyButton";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 export default function ProductDetailsPage() {
   const params = useParams();
@@ -58,6 +60,7 @@ export default function ProductDetailsPage() {
   }
 
   const images = product.images || [];
+  const isOutOfStock = product.stock_quantity === 0 || !product.is_available;
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
@@ -74,9 +77,9 @@ export default function ProductDetailsPage() {
         {/* قسم الصور */}
         <div>
           {/* الصورة الرئيسية */}
-          <div className="bg-white rounded-xl overflow-hidden shadow-md mb-4">
+          <div className="bg-white rounded-xl overflow-hidden shadow-md mb-4 relative">
             {images.length > 0 ? (
-              <img
+              <SmartImage
                 src={images[selectedImage]}
                 alt={product.name}
                 className="w-full h-96 object-cover"
@@ -88,6 +91,13 @@ export default function ProductDetailsPage() {
                 </svg>
               </div>
             )}
+
+            {/* شارة نفاد المخزون */}
+            {isOutOfStock && (
+              <div className="absolute top-4 right-4 bg-red-500 text-white px-4 py-2 rounded-full font-bold shadow-lg">
+                ⚠️ نفد المخزون
+              </div>
+            )}
           </div>
 
           {/* الصور المصغرة */}
@@ -97,11 +107,11 @@ export default function ProductDetailsPage() {
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
-                  className={`border-2 rounded-lg overflow-hidden ${
-                    selectedImage === idx ? "border-blue-600" : "border-gray-200"
+                  className={`border-2 rounded-lg overflow-hidden transition-all ${
+                    selectedImage === idx ? "border-blue-600 scale-105" : "border-gray-200 hover:border-gray-400"
                   }`}
                 >
-                  <img src={img} alt={`صورة ${idx + 1}`} className="w-full h-20 object-cover" />
+                  <SmartImage src={img} alt={`صورة ${idx + 1}`} className="w-full h-20 object-cover" />
                 </button>
               ))}
             </div>
@@ -163,27 +173,47 @@ export default function ProductDetailsPage() {
             {/* المخزون */}
             <div className="mb-6">
               <p className="text-sm text-gray-600 mb-2">📦 الكمية المتوفرة</p>
-              <p className="text-xl font-bold text-gray-800">
-                {product.stock_quantity} قطعة
-              </p>
+              <div className="flex items-center gap-3">
+                <div className="flex-1 bg-gray-200 rounded-full h-2">
+                  <div
+                    className={`h-2 rounded-full transition-all ${
+                      product.stock_quantity > 10 ? "bg-green-500" : 
+                      product.stock_quantity > 0 ? "bg-yellow-500" : "bg-red-500"
+                    }`}
+                    style={{ width: `${Math.min((product.stock_quantity / 100) * 100, 100)}%` }}
+                  ></div>
+                </div>
+                <p className="text-xl font-bold text-gray-800">
+                  {product.stock_quantity} قطعة
+                </p>
+              </div>
             </div>
 
-            {/* أزرار التواصل */}
+            {/* أزرار التواصل / NotifyButton */}
             <div className="space-y-3">
-              <a
-                href={`https://wa.me/?text=مرحبا، أهتم بمنتجك: ${product.name} بسعر ${product.wholesale_price} دج`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full bg-green-600 text-white text-center py-3 rounded-lg hover:bg-green-700 transition-colors font-bold"
-              >
-                💬 تواصل عبر واتساب
-              </a>
-              <Link
-                href="/login"
-                className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition-colors font-bold"
-              >
-                ✉️ مراسلة البائع
-              </Link>
+              {isOutOfStock ? (
+                <>
+                  <p className="text-red-600 font-bold text-sm mb-2">⚠️ هذا المنتج غير متاح حالياً</p>
+                  <NotifyButton productId={product.id} />
+                </>
+              ) : (
+                <>
+                  <a
+                    href={`https://wa.me/?text=مرحبا، أهتم بمنتجك: ${product.name} بسعر ${product.wholesale_price} دج`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full bg-green-600 text-white text-center py-3 rounded-lg hover:bg-green-700 transition-colors font-bold"
+                  >
+                    💬 تواصل عبر واتساب
+                  </a>
+                  <Link
+                    href="/login"
+                    className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition-colors font-bold"
+                  >
+                    ✉️ مراسلة البائع
+                  </Link>
+                </>
+              )}
             </div>
 
             {/* معلومات إضافية */}
@@ -191,15 +221,15 @@ export default function ProductDetailsPage() {
               <h3 className="font-bold text-gray-800 mb-3">معلومات إضافية</h3>
               <ul className="space-y-2 text-sm text-gray-600">
                 <li className="flex items-center gap-2">
-                  <span>✓</span>
+                  <span className="text-green-600">✓</span>
                   <span>الحد الأدنى للطلب: قطعة واحدة</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span>✓</span>
+                  <span className="text-green-600">✓</span>
                   <span>التوصيل متاح لجميع الولايات</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span>✓</span>
+                  <span className="text-green-600">✓</span>
                   <span>ضمان الجودة من المقاول الذاتي</span>
                 </li>
               </ul>

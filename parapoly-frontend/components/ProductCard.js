@@ -1,20 +1,46 @@
+"use client";
+
 import Link from "next/link";
 import SmartImage from "./SmartImage";
+import { useState } from "react";
+import { notifyWhenAvailable } from "@/lib/api";
 
 export default function ProductCard({ product }) {
   const profit = product.retail_price - product.wholesale_price;
   const hasImage = product.images && product.images.length > 0;
+  const isOutOfStock = product.stock_quantity === 0 || !product.is_available;
+
+  const [showNotifyForm, setShowNotifyForm] = useState(false);
+  const [notifyEmail, setNotifyEmail] = useState("");
+  const [notifyMsg, setNotifyMsg] = useState("");
+  const [notifyLoading, setNotifyLoading] = useState(false);
+
+  async function handleNotify(e) {
+    e.preventDefault();
+    setNotifyLoading(true);
+    setNotifyMsg("");
+    try {
+      const result = await notifyWhenAvailable(product.id, notifyEmail);
+      setNotifyMsg("✅ " + result.message);
+      setShowNotifyForm(false);
+      setNotifyEmail("");
+    } catch (err) {
+      setNotifyMsg("❌ " + err.message);
+    } finally {
+      setNotifyLoading(false);
+    }
+  }
 
   return (
-    <Link href={`/products/${product.id}`} className="block group">
+    <div className="block group">
       <div className="bg-white rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 h-full flex flex-col border border-gray-100 overflow-hidden hover:-translate-y-1">
         {/* صورة المنتج */}
-        <div className="relative h-52 overflow-hidden bg-gray-50">
+        <Link href={`/products/${product.id}`} className="relative h-52 overflow-hidden bg-gray-50 block">
           {hasImage ? (
             <SmartImage
               src={product.images[0]}
               alt={product.name}
-              className="w-full h-full"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-blue-100 via-cyan-100 to-green-100 flex items-center justify-center">
@@ -40,13 +66,24 @@ export default function ProductCard({ product }) {
               +{profit.toLocaleString()} دج
             </span>
           )}
-        </div>
+
+          {/* شارة نفاد المخزون */}
+          {isOutOfStock && (
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+              <span className="bg-red-500 text-white px-4 py-2 rounded-full font-bold text-sm">
+                ⚠️ نفد المخزون
+              </span>
+            </div>
+          )}
+        </Link>
 
         {/* تفاصيل المنتج */}
         <div className="p-5 flex-1 flex flex-col">
-          <h3 className="font-bold text-gray-800 text-lg mb-2 group-hover:text-blue-600 transition-colors line-clamp-1">
-            {product.name}
-          </h3>
+          <Link href={`/products/${product.id}`}>
+            <h3 className="font-bold text-gray-800 text-lg mb-2 group-hover:text-blue-600 transition-colors line-clamp-1">
+              {product.name}
+            </h3>
+          </Link>
 
           <p className="text-gray-500 text-sm mb-4 line-clamp-2 flex-1 leading-relaxed">
             {product.description || "منتج عالي الجودة من مقاول ذاتي موثوق"}
@@ -69,7 +106,7 @@ export default function ProductCard({ product }) {
           </div>
 
           {/* المخزون والحالة */}
-          <div className="flex justify-between items-center text-xs pt-3 border-t border-gray-100">
+          <div className="flex justify-between items-center text-xs pt-3 border-t border-gray-100 mb-3">
             <span className="flex items-center gap-1.5 text-gray-600">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -84,8 +121,61 @@ export default function ProductCard({ product }) {
               {product.is_available ? "✓ متاح" : "✗ نفد"}
             </span>
           </div>
+
+          {/* أزرار الإجراء */}
+          {isOutOfStock ? (
+            <div className="mt-2">
+              {!showNotifyForm ? (
+                <button
+                  onClick={() => setShowNotifyForm(true)}
+                  className="w-full bg-gray-800 text-white py-2.5 rounded-xl hover:bg-gray-900 transition-colors text-sm font-bold"
+                >
+                  🔔 أعلمني عند التوفر
+                </button>
+              ) : (
+                <form onSubmit={handleNotify} className="space-y-2">
+                  <input
+                    type="email"
+                    placeholder="بريدك الإلكتروني"
+                    required
+                    value={notifyEmail}
+                    onChange={(e) => setNotifyEmail(e.target.value)}
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
+                  />
+                  <div className="flex gap-2">
+                    <button
+                      type="submit"
+                      disabled={notifyLoading}
+                      className="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-bold disabled:opacity-50"
+                    >
+                      {notifyLoading ? "جاري..." : "إرسال"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowNotifyForm(false)}
+                      className="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50"
+                    >
+                      إلغاء
+                    </button>
+                  </div>
+                </form>
+              )}
+              {notifyMsg && (
+                <p className={`text-xs mt-2 ${notifyMsg.includes("✅") ? "text-green-600" : "text-red-600"}`}>
+                  {notifyMsg}
+                </p>
+              )}
+            </div>
+          ) : (
+            <Link
+              href={`/products/${product.id}`}
+              className="block w-full bg-blue-600 text-white py-2.5 rounded-xl hover:bg-blue-700 transition-colors text-sm font-bold text-center"
+            >
+              عرض التفاصيل
+            </Link>
+          )}
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
