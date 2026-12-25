@@ -4,10 +4,21 @@ import { useState } from "react";
 import { addProduct } from "@/lib/api";
 import { useRouter } from "next/navigation";
 
+const WILAYAS = [
+  "أدرار", "الشلف", "الأغواط", "أم البواقي", "باتنة", "بجاية", "بسكرة", "بشار",
+  "البليدة", "البويرة", "تمنراست", "تبسة", "تلمسان", "تيارت", "تيزي وزو", "الجزائر",
+  "الجلفة", "جيجل", "سطيف", "سعيدة", "سكيكدة", "سيدي بلعباس", "عنابة", "قالمة",
+  "قسنطينة", "المدية", "مستغانم", "المسيلة", "معسكر", "ورقلة", "وهران", "البيض",
+  "إليزي", "برج بوعريريج", "بومرداس", "الطارف", "تندوف", "تيسمسيلت", "الوادي", "خنشلة",
+  "سوق أهراس", "تيبازة", "ميلة", "عين الدفلى", "النعامة", "عين تموشنت", "غرداية", "غليزان",
+  "تيميمون", "برج باجي مختار", "أولاد جلال", "بني عباس", "إن صالح", "إن قزام", "تقرت",
+  "جانت", "المغير", "المنيعة",
+];
+
 export default function AddProductPage() {
   const [form, setForm] = useState({
     name: "", description: "", wholesalePrice: "",
-    retailPrice: "", stockQuantity: "", category: ""
+    retailPrice: "", stockQuantity: "", category: "", wilaya: ""
   });
   const [images, setImages] = useState([]);
   const [error, setError] = useState(null);
@@ -33,11 +44,12 @@ export default function AddProductPage() {
       formData.append("retail_price", parseFloat(form.retailPrice));
       formData.append("stock_quantity", parseInt(form.stockQuantity));
       formData.append("category", form.category);
+      formData.append("wilaya", form.wilaya);
       images.forEach(img => formData.append("images", img));
 
       await addProduct(formData);
       setSuccess(true);
-      setForm({ name: "", description: "", wholesalePrice: "", retailPrice: "", stockQuantity: "", category: "" });
+      setForm({ name: "", description: "", wholesalePrice: "", retailPrice: "", stockQuantity: "", category: "", wilaya: "" });
       setImages([]);
     } catch (err) {
       setError(err.message);
@@ -111,7 +123,7 @@ export default function AddProductPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-gray-700 mb-2 font-medium">الكمية المتوفرة *</label>
               <input
@@ -131,6 +143,20 @@ export default function AddProductPage() {
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 placeholder="مثال: إلكترونيات"
               />
+            </div>
+            <div>
+              <label className="block text-gray-700 mb-2 font-medium">الولاية *</label>
+              <select
+                value={form.wilaya}
+                onChange={(e) => handleChange("wilaya", e.target.value)}
+                required
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white"
+              >
+                <option value="">اختر الولاية...</option>
+                {WILAYAS.map(w => (
+                  <option key={w} value={w}>{w}</option>
+                ))}
+              </select>
             </div>
           </div>
 
