@@ -34,6 +34,7 @@ async def create_product(
     retail_price: float = Form(...),
     stock_quantity: int = Form(...),
     category: str = Form(None),
+    wilaya: str = Form(None),  # ✅ إضافة حقل الولاية
     images: List[UploadFile] = File(default=[]),
     current_user: models.User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
@@ -48,6 +49,9 @@ async def create_product(
         )
         image_urls.append(upload_result["secure_url"])
 
+    # إذا لم يُرسل البائع ولاية المنتج، نأخذها من حسابه تلقائياً
+    product_wilaya = wilaya if wilaya else current_user.wilaya
+
     new_product = models.Product(
         seller_id=current_user.id,
         name=name,
@@ -56,6 +60,7 @@ async def create_product(
         retail_price=retail_price,
         stock_quantity=stock_quantity,
         category=category,
+        wilaya=product_wilaya,  # ✅ حفظ الولاية
         images=image_urls
     )
 

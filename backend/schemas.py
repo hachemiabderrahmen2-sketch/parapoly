@@ -36,6 +36,7 @@ class ProductCreate(BaseModel):
     retail_price: float
     stock_quantity: int
     category: Optional[str] = None
+    wilaya: Optional[str] = None  # ✅ إضافة حقل الولاية
 
 
 class ProductResponse(BaseModel):
@@ -47,6 +48,7 @@ class ProductResponse(BaseModel):
     retail_price: float
     stock_quantity: int
     category: Optional[str] = None
+    wilaya: Optional[str] = None  # ✅ إضافة حقل الولاية
     images: Optional[List[str]] = []
     is_available: bool = True
 

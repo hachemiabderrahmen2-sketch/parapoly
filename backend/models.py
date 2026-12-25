@@ -36,6 +36,7 @@ class Product(Base):
     retail_price = Column(Float, nullable=False)
     stock_quantity = Column(Integer, nullable=False, default=0)
     category = Column(String(100), nullable=True)
+    wilaya = Column(String(100), nullable=True)  # ✅ إضافة حقل الولاية
     images = Column(ARRAY(String), nullable=True)
     is_available = Column(Boolean, default=True)
     is_trending = Column(Boolean, default=False)
