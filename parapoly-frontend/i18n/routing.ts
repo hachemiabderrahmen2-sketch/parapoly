@@ -1,11 +1,5 @@
-import { defineRouting } from "next-intl/routing";
-import { createNavigation } from "next-intl/navigation";
-import { locales, defaultLocale } from "./config";
-
-export const routing = defineRouting({
-  locales,
-  defaultLocale,
-});
+import { createSharedPathnamesNavigation } from "next-intl/navigation";
+import { locales } from "./config";
 
 export const { Link, redirect, usePathname, useRouter } =
-  createNavigation(routing);
+  createSharedPathnamesNavigation({ locales });
