@@ -1,4 +1,4 @@
-﻿import "../globals.css";
+import "../globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, unstable_setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -7,57 +7,31 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: {
-    default: "Parapoly - منصة المقاولين الذاتيين",
-    template: "%s | Parapoly",
-  },
-  description:
-    "معرض منتجات المقاولين الذاتيين في الجزائر - أسعار الجملة والتجزئة. ابدأ تجارتك بذكاء مع Parapoly.",
-  keywords: [
-    "مقاول ذاتي", "الجزائر", "تجارة", "منتجات", "جملة", "تجزئة",
-    "Parapoly", "parapoly", "entrepreneur", "Algérie",
-  ],
-  authors: [{ name: "Parapoly Team" }],
-  creator: "Parapoly",
-  publisher: "Parapoly",
+  title: { default: "Parapoly", template: "%s | Parapoly" },
+  description: "Parapoly - Algeria independent entrepreneurs platform. Wholesale and retail prices.",
   openGraph: {
     type: "website",
     locale: "ar_DZ",
     url: "https://parapoly-eta.vercel.app",
     siteName: "Parapoly",
-    title: "Parapoly - منصة المقاولين الذاتيين في الجزائر",
-    description: "معرض منتجات المقاولين الذاتيين في الجزائر - أسعار الجملة والتجزئة",
+    title: "Parapoly - Algeria Independent Entrepreneurs Platform",
+    description: "Wholesale and retail products from verified entrepreneurs in Algeria",
     images: [
       {
-        url: "https://parapoly-eta.vercel.app/og-image.png",
+        url: "https://parapoly-eta.vercel.app/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Parapoly - منصة المقاولين الذاتيين",
+        alt: "Parapoly",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parapoly - منصة المقاولين الذاتيين",
-    description: "معرض منتجات المقاولين الذاتيين في الجزائر - أسعار الجملة والتجزئة",
-    images: ["https://parapoly-eta.vercel.app/og-image.png"],
+    title: "Parapoly",
+    description: "Algeria Independent Entrepreneurs Platform",
+    images: ["https://parapoly-eta.vercel.app/og-image.jpg"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
 };
 
 export const viewport = {
@@ -71,20 +45,13 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default async function RootLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: { locale: string };
-}) {
+export default async function RootLayout({ children, params }: { children: React.ReactNode; params: { locale: string } }) {
   const { locale } = params;
 
   if (!locales.includes(locale as any)) {
     notFound();
   }
 
-  // ✅ هذا السطر يحل المشكلة
   unstable_setRequestLocale(locale);
 
   const messages = await getMessages();
