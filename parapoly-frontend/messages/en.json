@@ -1,0 +1,219 @@
+{
+  "common": {
+    "appName": "Parapoly",
+    "tagline": "Independent Entrepreneurs Platform in Algeria"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "requestProduct": "Request Product",
+    "addProduct": "Add Product",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
+  },
+  "home": {
+    "hero": {
+      "badge": "The first platform for independent entrepreneurs in Algeria",
+      "title": "Start your business smartly",
+      "subtitle": "with Parapoly",
+      "description": "Discover the best products at wholesale prices from verified independent entrepreneurs. Connect with retailers across all Algerian wilayas.",
+      "browseProducts": "Browse Products",
+      "joinNow": "Join Us Now"
+    },
+    "stats": {
+      "products": "products available",
+      "wilayas": "wilayas covered",
+      "sellers": "independent entrepreneurs",
+      "transactions": "successful transactions"
+    },
+    "latestProducts": {
+      "title": "Latest Products",
+      "description": "Browse the latest products added by independent entrepreneurs",
+      "viewAll": "View All",
+      "loading": "Loading products...",
+      "error": "Failed to load products. Make sure the Backend is running.",
+      "noProducts": "No products currently",
+      "beFirst": "Be the first to add a product to the platform!",
+      "addProduct": "Add Product"
+    },
+    "features": {
+      "title": "Why <brand>Parapoly</brand>?",
+      "security": {
+        "title": "Security & Trust",
+        "description": "All entrepreneurs are verified and audited"
+      },
+      "wholesale": {
+        "title": "Wholesale Prices",
+        "description": "Get the best prices directly from the producer"
+      },
+      "delivery": {
+        "title": "Delivery to All Wilayas",
+        "description": "We cover all 58 wilayas of Algeria"
+      }
+    }
+  },
+  "products": {
+    "title": "All Products",
+    "description": "Browse all products available on the platform",
+    "search": "Search",
+    "searchPlaceholder": "Search for a product or category...",
+    "category": "Category",
+    "allCategories": "All Categories",
+    "wilaya": "Wilaya",
+    "allWilayas": "All Wilayas",
+    "price": "Price (DZD)",
+    "from": "From",
+    "to": "To",
+    "resetFilters": "Reset Filters",
+    "results": "products",
+    "loading": "Loading...",
+    "noResults": "No products match your search"
+  },
+  "productDetails": {
+    "breadcrumb": {
+      "home": "Home",
+      "products": "Products"
+    },
+    "outOfStock": "Out of Stock",
+    "available": "Available",
+    "notAvailable": "Not Available",
+    "wholesalePrice": "Wholesale Price",
+    "retailPrice": "Retail Price",
+    "profit": "Potential Profit",
+    "perPiece": "per piece",
+    "stock": "Available Quantity",
+    "pieces": "pieces",
+    "notAvailableMessage": "This product is not currently available",
+    "notifyMe": "Notify me when available",
+    "contactWhatsApp": "Contact via WhatsApp",
+    "contactSeller": "Contact Seller",
+    "additionalInfo": "Additional Information",
+    "minOrder": "Minimum order: one piece",
+    "delivery": "Delivery available to all wilayas",
+    "quality": "Quality guarantee from the independent entrepreneur",
+    "relatedProducts": "You may also like",
+    "comingSoon": "Coming soon... we'll add similar products here",
+    "loading": "Loading...",
+    "notFound": "Product not found",
+    "backToHome": "Back to Home",
+    "noDescription": "No description available for this product.",
+    "image": "Image"
+  },
+  "addProduct": {
+    "title": "Add New Product",
+    "description": "Fill in the details below to add your product to the platform",
+    "productName": "Product Name",
+    "descriptionLabel": "Description",
+    "wholesalePrice": "Wholesale Price (DZD)",
+    "retailPrice": "Retail Price (DZD)",
+    "stockQuantity": "Stock Quantity",
+    "category": "Category",
+    "categoryPlaceholder": "e.g., Electronics",
+    "wilaya": "Wilaya",
+    "selectWilaya": "Select wilaya...",
+    "images": "Product Images",
+    "imagesSelected": "{count} images selected",
+    "submit": "Add Product",
+    "submitting": "Adding product...",
+    "success": "Product added successfully!",
+    "required": "required"
+  },
+  "request": {
+    "title": "📝 Request an Unavailable Product",
+    "description": "Can't find what you're looking for? Tell us the specifications and we'll find it for you!",
+    "fullName": "Full Name",
+    "email": "Email",
+    "phone": "Phone",
+    "productName": "Requested Product Name",
+    "productNamePlaceholder": "e.g., Dell Latitude Laptop",
+    "specifications": "Detailed Specifications",
+    "specificationsPlaceholder": "Color, size, model, technical specifications...",
+    "targetPrice": "Target Price (DZD)",
+    "wilaya": "Wilaya",
+    "selectWilaya": "Select wilaya...",
+    "submit": "Submit Request",
+    "submitting": "Submitting request...",
+    "note": "We will contact you within 24-48 hours via email or phone"
+  },
+  "login": {
+    "title": "Welcome Back",
+    "description": "Log in to continue to Parapoly",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Login",
+    "submitting": "Logging in...",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create new account",
+    "testAccount": "Test account: test@parapoly.dz / SecurePassword123"
+  },
+  "register": {
+    "title": "Create New Account",
+    "description": "Join the community of independent entrepreneurs",
+    "fullName": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "8 characters minimum",
+    "phone": "Phone",
+    "accountType": "Account Type",
+    "seller": "Independent Entrepreneur (Seller)",
+    "buyer": "Retailer (Buyer)",
+    "wilaya": "Wilaya",
+    "selectWilaya": "Select wilaya...",
+    "submit": "Create Account",
+    "submitting": "Creating account...",
+    "hasAccount": "Already have an account?",
+    "login": "Login"
+  },
+  "footer": {
+    "description": "Independent entrepreneurs platform in Algeria. We connect entrepreneurs with retailers at wholesale prices in a safe and reliable way.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact Us",
+    "rights": "All rights reserved."
+  },
+  "notifyButton": {
+    "title": "Notify me when available",
+    "emailPlaceholder": "Email",
+    "phonePlaceholder": "Phone (optional)",
+    "description": "Enter your email and we'll notify you when the product is available:",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "cancel": "Cancel",
+    "success": "Successfully registered!",
+    "successDescription": "We'll notify you when the product is available"
+  },
+  "productCard": {
+    "wholesalePrice": "Wholesale Price",
+    "retailPrice": "Retail Price",
+    "pieces": "pieces",
+    "available": "Available",
+    "outOfStock": "Out of Stock",
+    "outOfStockBadge": "Out of Stock",
+    "notifyMe": "Notify me when available",
+    "viewDetails": "View Details",
+    "defaultDescription": "High-quality product from a reliable independent entrepreneur"
+  }, 
+     "dashboard": {
+    "welcome": "Welcome, {name}",
+    "contractor": "Contractor",
+    "seller": "Independent Entrepreneur",
+    "admin": "Platform Admin",
+    "buyer": "Retailer",
+    "addProduct": "Add Product",
+    "logout": "Logout",
+    "loading": "Loading...",
+    "myProducts": "My Products",
+    "piecesAvailable": "pieces available",
+    "productsAvailable": "products available",
+    "verificationStatus": "Verification Status",
+    "productCount": "products",
+    "noProducts": "You haven't added any product yet",
+    "noProductsDesc": "Start by showcasing your first product on the platform",
+    "addFirstProduct": "Add First Product",
+    "noImage": "No Image",
+    "noCategory": "No Category",
+    "stock": "Stock: {count}",
+    "available": "Available",
+    "outOfStock": "Out of Stock"
+  }
+}

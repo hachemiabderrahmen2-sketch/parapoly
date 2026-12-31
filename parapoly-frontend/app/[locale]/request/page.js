@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { requestCustomProduct } from "@/lib/api";
+import { useTranslations } from "next-intl";
 import Logo from "@/components/Logo";
 
 const WILAYAS = [
@@ -16,6 +17,7 @@ const WILAYAS = [
 ];
 
 export default function RequestPage() {
+  const t = useTranslations("request");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -67,10 +69,10 @@ export default function RequestPage() {
             <Logo size="lg" showText={false} />
           </div>
           <h1 className="text-3xl font-bold text-gray-800 mb-2">
-            📝 اطلب منتجاً غير متوفر
+            {t("title")}
           </h1>
           <p className="text-gray-600">
-            لا تجد ما تبحث عنه؟ أخبرنا بالمواصفات وسنجده لك من مقاولينا!
+            {t("description")}
           </p>
         </div>
 
@@ -87,7 +89,7 @@ export default function RequestPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-700 mb-1.5 font-medium">الاسم الكامل *</label>
+              <label className="block text-gray-700 mb-1.5 font-medium">{t("fullName")} *</label>
               <input
                 type="text"
                 value={form.name}
@@ -98,7 +100,7 @@ export default function RequestPage() {
               />
             </div>
             <div>
-              <label className="block text-gray-700 mb-1.5 font-medium">البريد الإلكتروني *</label>
+              <label className="block text-gray-700 mb-1.5 font-medium">{t("email")} *</label>
               <input
                 type="email"
                 value={form.email}
@@ -111,7 +113,7 @@ export default function RequestPage() {
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">رقم الهاتف</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("phone")}</label>
             <input
               type="tel"
               value={form.phone}
@@ -122,31 +124,31 @@ export default function RequestPage() {
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">اسم المنتج المطلوب *</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("productName")} *</label>
             <input
               type="text"
               value={form.product_name}
               onChange={(e) => handleChange("product_name", e.target.value)}
               required
               className={inputClass}
-              placeholder="مثال: حاسوب محمول Dell Latitude"
+              placeholder={t("productNamePlaceholder")}
             />
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">المواصفات التفصيلية</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("specifications")}</label>
             <textarea
               value={form.specifications}
               onChange={(e) => handleChange("specifications", e.target.value)}
               rows={4}
               className={inputClass}
-              placeholder="اللون، الحجم، الموديل، المواصفات التقنية..."
+              placeholder={t("specificationsPlaceholder")}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-700 mb-1.5 font-medium">السعر المستهدف (دج)</label>
+              <label className="block text-gray-700 mb-1.5 font-medium">{t("targetPrice")}</label>
               <input
                 type="number"
                 value={form.target_price}
@@ -156,13 +158,13 @@ export default function RequestPage() {
               />
             </div>
             <div>
-              <label className="block text-gray-700 mb-1.5 font-medium">الولاية</label>
+              <label className="block text-gray-700 mb-1.5 font-medium">{t("wilaya")}</label>
               <select
                 value={form.wilaya}
                 onChange={(e) => handleChange("wilaya", e.target.value)}
                 className={inputClass}
               >
-                <option value="">اختر الولاية...</option>
+                <option value="">{t("selectWilaya")}</option>
                 {WILAYAS.map((w) => (
                   <option key={w} value={w}>
                     {w}
@@ -177,12 +179,12 @@ export default function RequestPage() {
             disabled={loading}
             className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-3.5 rounded-xl hover:shadow-lg disabled:opacity-50 font-bold transition-all"
           >
-            {loading ? "جاري إرسال الطلب..." : "إرسال الطلب"}
+            {loading ? t("submitting") : t("submit")}
           </button>
         </form>
 
         <p className="text-center text-gray-500 text-xs mt-4">
-          سيتم التواصل معك خلال 24-48 ساعة عبر البريد أو الهاتف
+          {t("note")}
         </p>
       </div>
     </div>

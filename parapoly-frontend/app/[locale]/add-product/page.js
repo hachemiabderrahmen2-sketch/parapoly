@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { addProduct } from "@/lib/api";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 
 const WILAYAS = [
   "أدرار", "الشلف", "الأغواط", "أم البواقي", "باتنة", "بجاية", "بسكرة", "بشار",
@@ -16,6 +17,7 @@ const WILAYAS = [
 ];
 
 export default function AddProductPage() {
+  const t = useTranslations("addProduct");
   const [form, setForm] = useState({
     name: "", description: "", wholesalePrice: "",
     retailPrice: "", stockQuantity: "", category: "", wilaya: ""
@@ -62,8 +64,8 @@ export default function AddProductPage() {
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="bg-white p-8 rounded-xl shadow-lg">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">إضافة منتج جديد</h1>
-          <p className="text-gray-600">املأ التفاصيل أدناه لإضافة منتجك إلى المنصة</p>
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">{t("title")}</h1>
+          <p className="text-gray-600">{t("description")}</p>
         </div>
 
         {error && (
@@ -74,13 +76,13 @@ export default function AddProductPage() {
 
         {success && (
           <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-4">
-            ✓ تم إضافة المنتج بنجاح!
+            ✓ {t("success")}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-gray-700 mb-2 font-medium">اسم المنتج *</label>
+            <label className="block text-gray-700 mb-2 font-medium">{t("productName")} *</label>
             <input
               type="text"
               value={form.name}
@@ -91,7 +93,7 @@ export default function AddProductPage() {
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-2 font-medium">الوصف</label>
+            <label className="block text-gray-700 mb-2 font-medium">{t("descriptionLabel")}</label>
             <textarea
               value={form.description}
               onChange={(e) => handleChange("description", e.target.value)}
@@ -102,7 +104,7 @@ export default function AddProductPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-700 mb-2 font-medium">سعر الجملة (دج) *</label>
+              <label className="block text-gray-700 mb-2 font-medium">{t("wholesalePrice")} *</label>
               <input
                 type="number"
                 value={form.wholesalePrice}
@@ -112,7 +114,7 @@ export default function AddProductPage() {
               />
             </div>
             <div>
-              <label className="block text-gray-700 mb-2 font-medium">سعر التجزئة (دج) *</label>
+              <label className="block text-gray-700 mb-2 font-medium">{t("retailPrice")} *</label>
               <input
                 type="number"
                 value={form.retailPrice}
@@ -125,7 +127,7 @@ export default function AddProductPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-gray-700 mb-2 font-medium">الكمية المتوفرة *</label>
+              <label className="block text-gray-700 mb-2 font-medium">{t("stockQuantity")} *</label>
               <input
                 type="number"
                 value={form.stockQuantity}
@@ -135,24 +137,24 @@ export default function AddProductPage() {
               />
             </div>
             <div>
-              <label className="block text-gray-700 mb-2 font-medium">الفئة</label>
+              <label className="block text-gray-700 mb-2 font-medium">{t("category")}</label>
               <input
                 type="text"
                 value={form.category}
                 onChange={(e) => handleChange("category", e.target.value)}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                placeholder="مثال: إلكترونيات"
+                placeholder={t("categoryPlaceholder")}
               />
             </div>
             <div>
-              <label className="block text-gray-700 mb-2 font-medium">الولاية *</label>
+              <label className="block text-gray-700 mb-2 font-medium">{t("wilaya")} *</label>
               <select
                 value={form.wilaya}
                 onChange={(e) => handleChange("wilaya", e.target.value)}
                 required
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white"
               >
-                <option value="">اختر الولاية...</option>
+                <option value="">{t("selectWilaya")}</option>
                 {WILAYAS.map(w => (
                   <option key={w} value={w}>{w}</option>
                 ))}
@@ -161,7 +163,7 @@ export default function AddProductPage() {
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-2 font-medium">صور المنتج *</label>
+            <label className="block text-gray-700 mb-2 font-medium">{t("images")} *</label>
             <input
               type="file"
               multiple
@@ -171,7 +173,7 @@ export default function AddProductPage() {
             />
             {images.length > 0 && (
               <p className="text-sm text-green-600 mt-2">
-                ✓ تم اختيار {images.length} صورة
+                ✓ {t("imagesSelected", { count: images.length })}
               </p>
             )}
           </div>
@@ -181,7 +183,7 @@ export default function AddProductPage() {
             disabled={loading}
             className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 font-bold transition-colors"
           >
-            {loading ? "جاري إضافة المنتج..." : "إضافة المنتج"}
+            {loading ? t("submitting") : t("submit")}
           </button>
         </form>
       </div>

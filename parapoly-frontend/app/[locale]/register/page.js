@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { register, login } from "@/lib/api";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useRouter } from "@/i18n/routing";
+import { Link } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 import Logo from "@/components/Logo";
 
 const WILAYAS = [
@@ -18,6 +19,7 @@ const WILAYAS = [
 ];
 
 export default function RegisterPage() {
+  const t = useTranslations("register");
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -60,8 +62,8 @@ export default function RegisterPage() {
           <div className="flex justify-center mb-4">
             <Logo size="lg" showText={false} />
           </div>
-          <h1 className="text-2xl font-bold text-gray-800">إنشاء حساب جديد</h1>
-          <p className="text-gray-600 mt-2">انضم إلى مجتمع المقاولين الذاتيين</p>
+          <h1 className="text-2xl font-bold text-gray-800">{t("title")}</h1>
+          <p className="text-gray-600 mt-2">{t("description")}</p>
         </div>
 
         {error && (
@@ -72,7 +74,7 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">الاسم الكامل *</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("fullName")} *</label>
             <input
               type="text"
               value={form.full_name}
@@ -86,7 +88,7 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">البريد الإلكتروني *</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("email")} *</label>
             <input
               type="email"
               value={form.email}
@@ -100,7 +102,7 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">كلمة المرور *</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("password")} *</label>
             <input
               type="password"
               value={form.password}
@@ -110,13 +112,13 @@ export default function RegisterPage() {
               autoComplete="new-password"
               suppressHydrationWarning
               className={inputClass}
-              placeholder="8 أحرف على الأقل"
+              placeholder={t("passwordHint")}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-700 mb-1.5 font-medium">رقم الهاتف</label>
+              <label className="block text-gray-700 mb-1.5 font-medium">{t("phone")}</label>
               <input
                 type="tel"
                 value={form.phone}
@@ -128,21 +130,21 @@ export default function RegisterPage() {
               />
             </div>
             <div>
-              <label className="block text-gray-700 mb-1.5 font-medium">نوع الحساب *</label>
+              <label className="block text-gray-700 mb-1.5 font-medium">{t("accountType")} *</label>
               <select
                 value={form.role}
                 onChange={(e) => handleChange("role", e.target.value)}
                 suppressHydrationWarning
                 className={inputClass}
               >
-                <option value="seller">مقاول ذاتي (بائع)</option>
-                <option value="buyer">تاجر تجزئة (مشتري)</option>
+                <option value="seller">{t("seller")}</option>
+                <option value="buyer">{t("buyer")}</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">الولاية *</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("wilaya")} *</label>
             <select
               value={form.wilaya}
               onChange={(e) => handleChange("wilaya", e.target.value)}
@@ -150,7 +152,7 @@ export default function RegisterPage() {
               suppressHydrationWarning
               className={inputClass}
             >
-              <option value="">اختر الولاية...</option>
+              <option value="">{t("selectWilaya")}</option>
               {WILAYAS.map((w) => (
                 <option key={w} value={w}>
                   {w}
@@ -164,14 +166,14 @@ export default function RegisterPage() {
             disabled={loading}
             className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-3.5 rounded-xl hover:shadow-lg disabled:opacity-50 font-bold transition-all"
           >
-            {loading ? "جاري إنشاء الحساب..." : "إنشاء الحساب"}
+            {loading ? t("submitting") : t("submit")}
           </button>
         </form>
 
         <p className="text-center text-gray-600 mt-5 text-sm">
-          لديك حساب بالفعل؟{" "}
+          {t("hasAccount")}{" "}
           <Link href="/login" className="text-blue-600 hover:underline font-bold">
-            تسجيل الدخول
+            {t("login")}
           </Link>
         </p>
       </div>

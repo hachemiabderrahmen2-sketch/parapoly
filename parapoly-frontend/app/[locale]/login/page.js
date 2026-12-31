@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { login } from "@/lib/api";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useRouter } from "@/i18n/routing";
+import { Link } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 import Logo from "@/components/Logo";
 
 export default function LoginPage() {
+  const t = useTranslations("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
@@ -35,8 +37,8 @@ export default function LoginPage() {
           <div className="flex justify-center mb-4">
             <Logo size="lg" showText={false} />
           </div>
-          <h1 className="text-2xl font-bold text-gray-800">مرحباً بعودتك</h1>
-          <p className="text-gray-600 mt-2">سجل دخولك للمتابعة إلى Parapoly</p>
+          <h1 className="text-2xl font-bold text-gray-800">{t("title")}</h1>
+          <p className="text-gray-600 mt-2">{t("description")}</p>
         </div>
 
         {error && (
@@ -47,7 +49,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">البريد الإلكتروني</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("email")}</label>
             <input
               type="email"
               value={email}
@@ -61,7 +63,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1.5 font-medium">كلمة المرور</label>
+            <label className="block text-gray-700 mb-1.5 font-medium">{t("password")}</label>
             <input
               type="password"
               value={password}
@@ -79,19 +81,19 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-3.5 rounded-xl hover:shadow-lg disabled:opacity-50 font-bold transition-all"
           >
-            {loading ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
+            {loading ? t("submitting") : t("submit")}
           </button>
         </form>
 
         <div className="mt-6 text-center space-y-2">
           <p className="text-sm text-gray-600">
-            ليس لديك حساب؟{" "}
+            {t("noAccount")}{" "}
             <Link href="/register" className="text-blue-600 hover:underline font-bold">
-              إنشاء حساب جديد
+              {t("createAccount")}
             </Link>
           </p>
           <p className="text-xs text-gray-500">
-            حساب تجريبي: test@parapoly.dz / SecurePassword123
+            {t("testAccount")}
           </p>
         </div>
       </div>

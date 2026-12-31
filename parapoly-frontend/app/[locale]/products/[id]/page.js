@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import SmartImage from "@/components/SmartImage";
 import NotifyButton from "@/components/NotifyButton";
+import { useTranslations } from "next-intl";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 export default function ProductDetailsPage() {
+  const t = useTranslations("productDetails");
   const params = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -19,7 +21,7 @@ export default function ProductDetailsPage() {
     async function loadProduct() {
       try {
         const res = await fetch(`${API_BASE_URL}/api/products/${params.id}`);
-        if (!res.ok) throw new Error("المنتج غير موجود");
+        if (!res.ok) throw new Error(t("notFound"));
         const data = await res.json();
         setProduct(data);
       } catch (err) {
@@ -29,14 +31,14 @@ export default function ProductDetailsPage() {
       }
     }
     if (params.id) loadProduct();
-  }, [params.id]);
+  }, [params.id, t]);
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent mb-4"></div>
-          <p className="text-gray-600">جاري التحميل...</p>
+          <p className="text-gray-600">{t("loading")}</p>
         </div>
       </div>
     );
@@ -49,10 +51,10 @@ export default function ProductDetailsPage() {
           <svg className="w-20 h-20 mx-auto text-red-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">المنتج غير موجود</h2>
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">{t("notFound")}</h2>
           <p className="text-gray-600 mb-4">{error}</p>
           <Link href="/" className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 inline-block">
-            العودة للرئيسية
+            {t("backToHome")}
           </Link>
         </div>
       </div>
@@ -66,9 +68,9 @@ export default function ProductDetailsPage() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       {/* Breadcrumb */}
       <nav className="mb-6 text-sm text-gray-600">
-        <Link href="/" className="hover:text-blue-600">الرئيسية</Link>
+        <Link href="/" className="hover:text-blue-600">{t("breadcrumb.home")}</Link>
         <span className="mx-2">/</span>
-        <Link href="/products" className="hover:text-blue-600">المنتجات</Link>
+        <Link href="/products" className="hover:text-blue-600">{t("breadcrumb.products")}</Link>
         <span className="mx-2">/</span>
         <span className="text-gray-800">{product.name}</span>
       </nav>
@@ -95,7 +97,7 @@ export default function ProductDetailsPage() {
             {/* شارة نفاد المخزون */}
             {isOutOfStock && (
               <div className="absolute top-4 right-4 bg-red-500 text-white px-4 py-2 rounded-full font-bold shadow-lg">
-                ⚠️ نفد المخزون
+                ⚠️ {t("outOfStock")}
               </div>
             )}
           </div>
@@ -111,7 +113,7 @@ export default function ProductDetailsPage() {
                     selectedImage === idx ? "border-blue-600 scale-105" : "border-gray-200 hover:border-gray-400"
                   }`}
                 >
-                  <SmartImage src={img} alt={`صورة ${idx + 1}`} className="w-full h-20 object-cover" />
+                  <SmartImage src={img} alt={`${t("image")} ${idx + 1}`} className="w-full h-20 object-cover" />
                 </button>
               ))}
             </div>
@@ -142,7 +144,7 @@ export default function ProductDetailsPage() {
               <span className={`px-3 py-1 rounded-full text-sm font-bold ${
                 product.is_available ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
               }`}>
-                {product.is_available ? "✓ متاح" : "✗ غير متاح"}
+                {product.is_available ? `✓ ${t("available")}` : `✗ ${t("notAvailable")}`}
               </span>
             </div>
 
@@ -153,20 +155,20 @@ export default function ProductDetailsPage() {
 
             {/* الوصف */}
             <p className="text-gray-600 mb-6 leading-relaxed">
-              {product.description || "لا يوجد وصف متاح لهذا المنتج."}
+              {product.description || t("noDescription")}
             </p>
 
             {/* الأسعار */}
             <div className="bg-gradient-to-br from-blue-50 to-green-50 rounded-xl p-6 mb-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-sm text-gray-600 mb-1">💰 سعر الجملة</p>
+                  <p className="text-sm text-gray-600 mb-1">💰 {t("wholesalePrice")}</p>
                   <p className="text-3xl font-bold text-green-600">
                     {product.wholesale_price?.toLocaleString()} دج
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-600 mb-1">🏷️ سعر التجزئة</p>
+                  <p className="text-sm text-gray-600 mb-1">🏷️ {t("retailPrice")}</p>
                   <p className="text-2xl font-bold text-blue-600">
                     {product.retail_price?.toLocaleString()} دج
                   </p>
@@ -174,16 +176,16 @@ export default function ProductDetailsPage() {
               </div>
               <div className="mt-4 pt-4 border-t border-gray-200">
                 <p className="text-sm text-gray-600">
-                  💵 الربح المحتمل: <span className="font-bold text-green-600">
+                  💵 {t("profit")}: <span className="font-bold text-green-600">
                     {(product.retail_price - product.wholesale_price).toLocaleString()} دج
-                  </span> لكل قطعة
+                  </span> {t("perPiece")}
                 </p>
               </div>
             </div>
 
             {/* المخزون */}
             <div className="mb-6">
-              <p className="text-sm text-gray-600 mb-2">📦 الكمية المتوفرة</p>
+              <p className="text-sm text-gray-600 mb-2">📦 {t("stock")}</p>
               <div className="flex items-center gap-3">
                 <div className="flex-1 bg-gray-200 rounded-full h-2">
                   <div
@@ -195,7 +197,7 @@ export default function ProductDetailsPage() {
                   ></div>
                 </div>
                 <p className="text-xl font-bold text-gray-800">
-                  {product.stock_quantity} قطعة
+                  {product.stock_quantity} {t("pieces")}
                 </p>
               </div>
             </div>
@@ -204,24 +206,24 @@ export default function ProductDetailsPage() {
             <div className="space-y-3">
               {isOutOfStock ? (
                 <>
-                  <p className="text-red-600 font-bold text-sm mb-2">⚠️ هذا المنتج غير متاح حالياً</p>
+                  <p className="text-red-600 font-bold text-sm mb-2">⚠️ {t("notAvailableMessage")}</p>
                   <NotifyButton productId={product.id} />
                 </>
               ) : (
                 <>
                   <a
-                    href={`https://wa.me/?text=مرحبا، أهتم بمنتجك: ${product.name} بسعر ${product.wholesale_price} دج`}
+                    href={`https://wa.me/?text=${encodeURIComponent(`مرحبا، أهتم بمنتجك: ${product.name} بسعر ${product.wholesale_price} دج`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block w-full bg-green-600 text-white text-center py-3 rounded-lg hover:bg-green-700 transition-colors font-bold"
                   >
-                    💬 تواصل عبر واتساب
+                    💬 {t("contactWhatsApp")}
                   </a>
                   <Link
                     href="/login"
                     className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition-colors font-bold"
                   >
-                    ✉️ مراسلة البائع
+                    ✉️ {t("contactSeller")}
                   </Link>
                 </>
               )}
@@ -229,7 +231,7 @@ export default function ProductDetailsPage() {
 
             {/* معلومات إضافية */}
             <div className="mt-6 pt-6 border-t">
-              <h3 className="font-bold text-gray-800 mb-3">معلومات إضافية</h3>
+              <h3 className="font-bold text-gray-800 mb-3">{t("additionalInfo")}</h3>
               <ul className="space-y-2 text-sm text-gray-600">
                 {product.wilaya && (
                   <li className="flex items-center gap-2">
@@ -239,15 +241,15 @@ export default function ProductDetailsPage() {
                 )}
                 <li className="flex items-center gap-2">
                   <span className="text-green-600">✓</span>
-                  <span>الحد الأدنى للطلب: قطعة واحدة</span>
+                  <span>{t("minOrder")}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="text-green-600">✓</span>
-                  <span>التوصيل متاح لجميع الولايات</span>
+                  <span>{t("delivery")}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="text-green-600">✓</span>
-                  <span>ضمان الجودة من المقاول الذاتي</span>
+                  <span>{t("quality")}</span>
                 </li>
               </ul>
             </div>
@@ -257,8 +259,8 @@ export default function ProductDetailsPage() {
 
       {/* منتجات مشابهة (يمكن تطويرها لاحقاً) */}
       <section className="mt-12">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6">قد يعجبك أيضاً</h2>
-        <p className="text-gray-600">قريباً... سنضيف منتجات مشابهة هنا</p>
+        <h2 className="text-2xl font-bold text-gray-800 mb-6">{t("relatedProducts")}</h2>
+        <p className="text-gray-600">{t("comingSoon")}</p>
       </section>
     </div>
   );

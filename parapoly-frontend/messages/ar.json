@@ -1,0 +1,219 @@
+{
+  "common": {
+    "appName": "Parapoly",
+    "tagline": "منصة المقاولين الذاتيين في الجزائر"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "products": "المنتجات",
+    "requestProduct": "طلب منتج",
+    "addProduct": "إضافة منتج",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "خروج"
+  },
+  "home": {
+    "hero": {
+      "badge": "المنصة الأولى للمقاولين الذاتيين في الجزائر",
+      "title": "ابدأ تجارتك بذكاء",
+      "subtitle": "مع Parapoly",
+      "description": "اكتشف أفضل المنتجات بأسعار الجملة من مقاولين ذاتيين موثقين. اربط مع تجار التجزئة في جميع ولايات الجزائر.",
+      "browseProducts": "تصفح المنتجات",
+      "joinNow": "انضم إلينا الآن"
+    },
+    "stats": {
+      "products": "منتج متاح",
+      "wilayas": "ولاية مغطاة",
+      "sellers": "مقاول ذاتي",
+      "transactions": "عملية ناجحة"
+    },
+    "latestProducts": {
+      "title": "أحدث المنتجات",
+      "description": "تصفح أحدث المنتجات المضافة من المقاولين الذاتيين",
+      "viewAll": "عرض الكل",
+      "loading": "جاري تحميل المنتجات...",
+      "error": "فشل في تحميل المنتجات. تأكد أن الـ Backend يعمل.",
+      "noProducts": "لا توجد منتجات حالياً",
+      "beFirst": "كن أول من يضيف منتجاً على المنصة!",
+      "addProduct": "إضافة منتج"
+    },
+    "features": {
+      "title": "لماذا <brand>Parapoly</brand>؟",
+      "security": {
+        "title": "أمان وثقة",
+        "description": "جميع المقاولين موثقون ومراجعون"
+      },
+      "wholesale": {
+        "title": "أسعار الجملة",
+        "description": "احصل على أفضل الأسعار مباشرة من المنتج"
+      },
+      "delivery": {
+        "title": "توصيل لكل الولايات",
+        "description": "نغطي جميع ولايات الجزائر الـ 58"
+      }
+    }
+  },
+  "products": {
+    "title": "جميع المنتجات",
+    "description": "تصفح جميع المنتجات المتاحة على المنصة",
+    "search": "البحث",
+    "searchPlaceholder": "ابحث عن منتج أو فئة...",
+    "category": "الفئة",
+    "allCategories": "جميع الفئات",
+    "wilaya": "الولاية",
+    "allWilayas": "جميع الولايات",
+    "price": "السعر (دج)",
+    "from": "من",
+    "to": "إلى",
+    "resetFilters": "إعادة تعيين الفلاتر",
+    "results": "منتج",
+    "loading": "جاري التحميل...",
+    "noResults": "لا توجد منتجات مطابقة للبحث"
+  },
+  "productDetails": {
+    "breadcrumb": {
+      "home": "الرئيسية",
+      "products": "المنتجات"
+    },
+    "outOfStock": "نفد المخزون",
+    "available": "متاح",
+    "notAvailable": "غير متاح",
+    "wholesalePrice": "سعر الجملة",
+    "retailPrice": "سعر التجزئة",
+    "profit": "الربح المحتمل",
+    "perPiece": "لكل قطعة",
+    "stock": "الكمية المتوفرة",
+    "pieces": "قطعة",
+    "notAvailableMessage": "هذا المنتج غير متاح حالياً",
+    "notifyMe": "أعلمني عند التوفر",
+    "contactWhatsApp": "تواصل عبر واتساب",
+    "contactSeller": "مراسلة البائع",
+    "additionalInfo": "معلومات إضافية",
+    "minOrder": "الحد الأدنى للطلب: قطعة واحدة",
+    "delivery": "التوصيل متاح لجميع الولايات",
+    "quality": "ضمان الجودة من المقاول الذاتي",
+    "relatedProducts": "قد يعجبك أيضاً",
+    "comingSoon": "قريباً... سنضيف منتجات مشابهة هنا",
+    "loading": "جاري التحميل...",
+    "notFound": "المنتج غير موجود",
+    "backToHome": "العودة للرئيسية",
+    "noDescription": "لا يوجد وصف متاح لهذا المنتج.",
+    "image": "صورة"
+  },
+  "addProduct": {
+    "title": "إضافة منتج جديد",
+    "description": "املأ التفاصيل أدناه لإضافة منتجك إلى المنصة",
+    "productName": "اسم المنتج",
+    "descriptionLabel": "الوصف",
+    "wholesalePrice": "سعر الجملة (دج)",
+    "retailPrice": "سعر التجزئة (دج)",
+    "stockQuantity": "الكمية المتوفرة",
+    "category": "الفئة",
+    "categoryPlaceholder": "مثال: إلكترونيات",
+    "wilaya": "الولاية",
+    "selectWilaya": "اختر الولاية...",
+    "images": "صور المنتج",
+    "imagesSelected": "تم اختيار {count} صورة",
+    "submit": "إضافة المنتج",
+    "submitting": "جاري إضافة المنتج...",
+    "success": "تم إضافة المنتج بنجاح!",
+    "required": "مطلوب"
+  },
+  "request": {
+    "title": "📝 اطلب منتجاً غير متوفر",
+    "description": "لا تجد ما تبحث عنه؟ أخبرنا بالمواصفات وسنجده لك من مقاولينا!",
+    "fullName": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "productName": "اسم المنتج المطلوب",
+    "productNamePlaceholder": "مثال: حاسوب محمول Dell Latitude",
+    "specifications": "المواصفات التفصيلية",
+    "specificationsPlaceholder": "اللون، الحجم، الموديل، المواصفات التقنية...",
+    "targetPrice": "السعر المستهدف (دج)",
+    "wilaya": "الولاية",
+    "selectWilaya": "اختر الولاية...",
+    "submit": "إرسال الطلب",
+    "submitting": "جاري إرسال الطلب...",
+    "note": "سيتم التواصل معك خلال 24-48 ساعة عبر البريد أو الهاتف"
+  },
+  "login": {
+    "title": "مرحباً بعودتك",
+    "description": "سجل دخولك للمتابعة إلى Parapoly",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "submit": "تسجيل الدخول",
+    "submitting": "جاري تسجيل الدخول...",
+    "noAccount": "ليس لديك حساب؟",
+    "createAccount": "إنشاء حساب جديد",
+    "testAccount": "حساب تجريبي: test@parapoly.dz / SecurePassword123"
+  },
+  "register": {
+    "title": "إنشاء حساب جديد",
+    "description": "انضم إلى مجتمع المقاولين الذاتيين",
+    "fullName": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "passwordHint": "8 أحرف على الأقل",
+    "phone": "رقم الهاتف",
+    "accountType": "نوع الحساب",
+    "seller": "مقاول ذاتي (بائع)",
+    "buyer": "تاجر تجزئة (مشتري)",
+    "wilaya": "الولاية",
+    "selectWilaya": "اختر الولاية...",
+    "submit": "إنشاء الحساب",
+    "submitting": "جاري إنشاء الحساب...",
+    "hasAccount": "لديك حساب بالفعل؟",
+    "login": "تسجيل الدخول"
+  },
+  "footer": {
+    "description": "منصة المقاولين الذاتيين في الجزائر. نربط بين المقاولين وتجار التجزئة بأسعار الجملة وبشكل آمن وموثوق.",
+    "quickLinks": "روابط سريعة",
+    "contact": "تواصل معنا",
+    "rights": "جميع الحقوق محفوظة."
+  },
+  "notifyButton": {
+    "title": "أعلمني عند التوفر",
+    "emailPlaceholder": "البريد الإلكتروني",
+    "phonePlaceholder": "رقم الهاتف (اختياري)",
+    "description": "أدخل بريدك وسنخبرك فور توفر المنتج:",
+    "submit": "إرسال",
+    "submitting": "جاري...",
+    "cancel": "إلغاء",
+    "success": "تم التسجيل بنجاح!",
+    "successDescription": "سنعلمك فور توفر المنتج"
+  },
+  "productCard": {
+    "wholesalePrice": "سعر الجملة",
+    "retailPrice": "سعر التجزئة",
+    "pieces": "قطعة",
+    "available": "متاح",
+    "outOfStock": "نفد",
+    "outOfStockBadge": "نفد المخزون",
+    "notifyMe": "أعلمني عند التوفر",
+    "viewDetails": "عرض التفاصيل",
+    "defaultDescription": "منتج عالي الجودة من مقاول ذاتي موثوق"
+  },
+  "dashboard": {
+    "welcome": "مرحباً، {name}",
+    "contractor": "مقاول",
+    "seller": "مقاول ذاتي",
+    "admin": "مدير المنصة",
+    "buyer": "تاجر تجزئة",
+    "addProduct": "إضافة منتج",
+    "logout": "خروج",
+    "loading": "جاري التحميل...",
+    "myProducts": "منتجاتي",
+    "piecesAvailable": "قطعة متوفرة",
+    "productsAvailable": "منتج متاح",
+    "verificationStatus": "حالة التوثيق",
+    "productCount": "منتج",
+    "noProducts": "لم تضف أي منتج بعد",
+    "noProductsDesc": "ابدأ بعرض أول منتج لك على المنصة",
+    "addFirstProduct": "إضافة أول منتج",
+    "noImage": "لا صورة",
+    "noCategory": "بدون فئة",
+    "stock": "مخزون: {count}",
+    "available": "متاح",
+    "outOfStock": "نفد"
+  }
+}

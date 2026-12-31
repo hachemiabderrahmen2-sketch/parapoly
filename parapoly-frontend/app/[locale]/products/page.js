@@ -3,12 +3,27 @@
 import { useEffect, useState } from "react";
 import { fetchProducts } from "@/lib/api";
 import ProductCard from "@/components/ProductCard";
+import { useTranslations } from "next-intl";
+
+// قائمة الولايات الجزائرية الـ 58
+const WILAYAS = [
+  "أدرار", "الشلف", "الأغواط", "أم البواقي", "باتنة", "بجاية", "بسكرة", "بشار",
+  "البليدة", "البويرة", "تمنراست", "تبسة", "تلمسان", "تيارت", "تيزي وزو", "الجزائر",
+  "الجلفة", "جيجل", "سطيف", "سعيدة", "سكيكدة", "سيدي بلعباس", "عنابة", "قالمة",
+  "قسنطينة", "المدية", "مستغانم", "المسيلة", "معسكر", "ورقلة", "وهران", "البيض",
+  "إليزي", "برج بوعريريج", "بومرداس", "الطارف", "تندوف", "تيسمسيلت", "الوادي", "خنشلة",
+  "سوق أهراس", "تيبازة", "ميلة", "عين الدفلى", "النعامة", "عين تموشنت", "غرداية", "غليزان",
+  "تيميمون", "برج باجي مختار", "أولاد جلال", "بني عباس", "إن صالح", "إن قزام", "تقرت",
+  "جانت", "المغير", "المنيعة",
+];
 
 export default function ProductsPage() {
+  const t = useTranslations("products");
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedWilaya, setSelectedWilaya] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
 
@@ -31,27 +46,20 @@ export default function ProductsPage() {
 
   // تطبيق جميع الفلاتر
   const filteredProducts = products.filter(p => {
-    // فلتر البحث النصي
-    const matchesSearch = 
+    const matchesSearch =
       p.name?.toLowerCase().includes(filter.toLowerCase()) ||
       p.category?.toLowerCase().includes(filter.toLowerCase());
-
-    // فلتر الفئة
     const matchesCategory = !selectedCategory || p.category === selectedCategory;
-
-    // فلتر السعر الأدنى
+    const matchesWilaya = !selectedWilaya || p.wilaya === selectedWilaya;
     const matchesMinPrice = !minPrice || p.wholesale_price >= parseFloat(minPrice);
-
-    // فلتر السعر الأقصى
     const matchesMaxPrice = !maxPrice || p.wholesale_price <= parseFloat(maxPrice);
-
-    return matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice;
+    return matchesSearch && matchesCategory && matchesWilaya && matchesMinPrice && matchesMaxPrice;
   });
 
-  // إعادة تعيين جميع الفلاتر
   function resetFilters() {
     setFilter("");
     setSelectedCategory("");
+    setSelectedWilaya("");
     setMinPrice("");
     setMaxPrice("");
   }
@@ -59,8 +67,8 @@ export default function ProductsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">جميع المنتجات</h1>
-        <p className="text-gray-600">تصفح جميع المنتجات المتاحة على المنصة</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">{t("title")}</h1>
+        <p className="text-gray-600">{t("description")}</p>
       </div>
 
       {/* شريط البحث والفلترة */}
@@ -69,11 +77,11 @@ export default function ProductsPage() {
           {/* البحث النصي */}
           <div className="lg:col-span-2">
             <label className="block text-sm font-medium text-gray-700 mb-1.5">
-              🔍 البحث
+              🔍 {t("search")}
             </label>
             <input
               type="text"
-              placeholder="ابحث عن منتج أو فئة..."
+              placeholder={t("searchPlaceholder")}
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -83,36 +91,53 @@ export default function ProductsPage() {
           {/* فلتر الفئة */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1.5">
-              📂 الفئة
+              📂 {t("category")}
             </label>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white"
             >
-              <option value="">جميع الفئات</option>
+              <option value="">{t("allCategories")}</option>
               {categories.map(cat => (
                 <option key={cat} value={cat}>{cat}</option>
               ))}
             </select>
           </div>
 
-          {/* فلتر السعر */}
+          {/* فلتر الولاية */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1.5">
-              💰 السعر (دج)
+              📍 {t("wilaya")}
+            </label>
+            <select
+              value={selectedWilaya}
+              onChange={(e) => setSelectedWilaya(e.target.value)}
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white"
+            >
+              <option value="">{t("allWilayas")}</option>
+              {WILAYAS.map(wilaya => (
+                <option key={wilaya} value={wilaya}>{wilaya}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* فلتر السعر */}
+          <div className="lg:col-span-2">
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+              💰 {t("price")}
             </label>
             <div className="flex gap-2">
               <input
                 type="number"
-                placeholder="من"
+                placeholder={t("from")}
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
                 className="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
               <input
                 type="number"
-                placeholder="إلى"
+                placeholder={t("to")}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 className="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -127,10 +152,10 @@ export default function ProductsPage() {
             onClick={resetFilters}
             className="text-sm text-blue-600 hover:text-blue-700 font-medium"
           >
-            🔄 إعادة تعيين الفلاتر
+            🔄 {t("resetFilters")}
           </button>
           <span className="text-sm text-gray-600">
-            {filteredProducts.length} منتج
+            {filteredProducts.length} {t("results")}
           </span>
         </div>
       </div>
@@ -139,19 +164,19 @@ export default function ProductsPage() {
       {loading ? (
         <div className="text-center py-16">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent mb-4"></div>
-          <p className="text-gray-600">جاري التحميل...</p>
+          <p className="text-gray-600">{t("loading")}</p>
         </div>
       ) : filteredProducts.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-xl">
           <svg className="w-20 h-20 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <p className="text-gray-600 text-lg">لا توجد منتجات مطابقة للبحث</p>
+          <p className="text-gray-600 text-lg">{t("noResults")}</p>
           <button
             onClick={resetFilters}
             className="mt-4 text-blue-600 hover:text-blue-700 font-medium"
           >
-            إعادة تعيين الفلاتر
+            {t("resetFilters")}
           </button>
         </div>
       ) : (

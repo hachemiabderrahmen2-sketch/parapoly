@@ -1,6 +1,10 @@
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
+import { getTranslations } from "next-intl/server";
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getTranslations("footer");
+  const nav = await getTranslations("nav");
+
   return (
     <footer className="bg-gray-900 text-white mt-16">
       <div className="max-w-7xl mx-auto px-4 py-12">
@@ -14,25 +18,24 @@ export default function Footer() {
               <h2 className="text-2xl font-bold">Parapoly</h2>
             </div>
             <p className="text-gray-400 leading-relaxed">
-              منصة المقاولين الذاتيين في الجزائر. نربط بين المقاولين وتجار التجزئة
-              بأسعار الجملة وبشكل آمن وموثوق.
+              {t("description")}
             </p>
           </div>
 
           {/* روابط سريعة */}
           <div>
-            <h3 className="font-bold mb-4 text-lg">روابط سريعة</h3>
+            <h3 className="font-bold mb-4 text-lg">{t("quickLinks")}</h3>
             <ul className="space-y-2">
-              <li><Link href="/" className="text-gray-400 hover:text-white transition-colors">الرئيسية</Link></li>
-              <li><Link href="/products" className="text-gray-400 hover:text-white transition-colors">المنتجات</Link></li>
-              <li><Link href="/add-product" className="text-gray-400 hover:text-white transition-colors">إضافة منتج</Link></li>
-              <li><Link href="/login" className="text-gray-400 hover:text-white transition-colors">تسجيل الدخول</Link></li>
+              <li><Link href="/" className="text-gray-400 hover:text-white transition-colors">{nav("home")}</Link></li>
+              <li><Link href="/products" className="text-gray-400 hover:text-white transition-colors">{nav("products")}</Link></li>
+              <li><Link href="/add-product" className="text-gray-400 hover:text-white transition-colors">{nav("addProduct")}</Link></li>
+              <li><Link href="/login" className="text-gray-400 hover:text-white transition-colors">{nav("login")}</Link></li>
             </ul>
           </div>
 
           {/* تواصل */}
           <div>
-            <h3 className="font-bold mb-4 text-lg">تواصل معنا</h3>
+            <h3 className="font-bold mb-4 text-lg">{t("contact")}</h3>
             <ul className="space-y-2 text-gray-400">
               <li>📧 contact@parapoly.dz</li>
               <li>📱 0550 123 456</li>
@@ -42,7 +45,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-          <p>© 2026 Parapoly. جميع الحقوق محفوظة.</p>
+          <p>© 2026 Parapoly. {t("rights")}</p>
         </div>
       </div>
     </footer>

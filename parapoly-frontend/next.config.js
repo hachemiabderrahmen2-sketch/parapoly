@@ -1,4 +1,8 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {}
+const createNextIntlPlugin = require("next-intl/plugin");
 
-module.exports = nextConfig
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+const nextConfig = {};
+
+module.exports = withNextIntl(nextConfig);

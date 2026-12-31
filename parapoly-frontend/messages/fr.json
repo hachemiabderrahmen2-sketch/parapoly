@@ -1,0 +1,219 @@
+{
+  "common": {
+    "appName": "Parapoly",
+    "tagline": "Plateforme des entrepreneurs indépendants en Algérie"
+  },
+  "nav": {
+    "home": "Accueil",
+    "products": "Produits",
+    "requestProduct": "Demander un produit",
+    "addProduct": "Ajouter un produit",
+    "login": "Connexion",
+    "register": "Créer un compte",
+    "logout": "Déconnexion"
+  },
+  "home": {
+    "hero": {
+      "badge": "La première plateforme des entrepreneurs indépendants en Algérie",
+      "title": "Commencez votre commerce intelligemment",
+      "subtitle": "avec Parapoly",
+      "description": "Découvrez les meilleurs produits aux prix de gros d'entrepreneurs indépendants vérifiés. Connectez-vous avec des détaillants dans toutes les wilayas d'Algérie.",
+      "browseProducts": "Parcourir les produits",
+      "joinNow": "Rejoignez-nous maintenant"
+    },
+    "stats": {
+      "products": "produits disponibles",
+      "wilayas": "wilayas couvertes",
+      "sellers": "entrepreneurs indépendants",
+      "transactions": "transactions réussies"
+    },
+    "latestProducts": {
+      "title": "Derniers produits",
+      "description": "Parcourez les derniers produits ajoutés par les entrepreneurs indépendants",
+      "viewAll": "Voir tout",
+      "loading": "Chargement des produits...",
+      "error": "Échec du chargement des produits. Assurez-vous que le Backend fonctionne.",
+      "noProducts": "Aucun produit actuellement",
+      "beFirst": "Soyez le premier à ajouter un produit sur la plateforme!",
+      "addProduct": "Ajouter un produit"
+    },
+    "features": {
+      "title": "Pourquoi <brand>Parapoly</brand> ?",
+      "security": {
+        "title": "Sécurité et confiance",
+        "description": "Tous les entrepreneurs sont vérifiés et audités"
+      },
+      "wholesale": {
+        "title": "Prix de gros",
+        "description": "Obtenez les meilleurs prix directement du producteur"
+      },
+      "delivery": {
+        "title": "Livraison dans toutes les wilayas",
+        "description": "Nous couvrons les 58 wilayas d'Algérie"
+      }
+    }
+  },
+  "products": {
+    "title": "Tous les produits",
+    "description": "Parcourez tous les produits disponibles sur la plateforme",
+    "search": "Recherche",
+    "searchPlaceholder": "Rechercher un produit ou une catégorie...",
+    "category": "Catégorie",
+    "allCategories": "Toutes les catégories",
+    "wilaya": "Wilaya",
+    "allWilayas": "Toutes les wilayas",
+    "price": "Prix (DZD)",
+    "from": "De",
+    "to": "À",
+    "resetFilters": "Réinitialiser les filtres",
+    "results": "produits",
+    "loading": "Chargement...",
+    "noResults": "Aucun produit ne correspond à la recherche"
+  },
+  "productDetails": {
+    "breadcrumb": {
+      "home": "Accueil",
+      "products": "Produits"
+    },
+    "outOfStock": "Rupture de stock",
+    "available": "Disponible",
+    "notAvailable": "Indisponible",
+    "wholesalePrice": "Prix de gros",
+    "retailPrice": "Prix de détail",
+    "profit": "Profit potentiel",
+    "perPiece": "par pièce",
+    "stock": "Quantité disponible",
+    "pieces": "pièces",
+    "notAvailableMessage": "Ce produit n'est pas disponible actuellement",
+    "notifyMe": "Notify me when available",
+    "contactWhatsApp": "Contacter via WhatsApp",
+    "contactSeller": "Contacter le vendeur",
+    "additionalInfo": "Informations supplémentaires",
+    "minOrder": "Commande minimum: une pièce",
+    "delivery": "Livraison disponible dans toutes les wilayas",
+    "quality": "Garantie de qualité de l'entrepreneur indépendant",
+    "relatedProducts": "Vous aimerez aussi",
+    "comingSoon": "Bientôt... nous ajouterons des produits similaires ici",
+    "loading": "Chargement...",
+    "notFound": "Produit non trouvé",
+    "backToHome": "Retour à l'accueil",
+    "noDescription": "Aucune description disponible pour ce produit.",
+    "image": "Image"
+  },
+  "addProduct": {
+    "title": "Ajouter un nouveau produit",
+    "description": "Remplissez les détails ci-dessous pour ajouter votre produit à la plateforme",
+    "productName": "Nom du produit",
+    "descriptionLabel": "Description",
+    "wholesalePrice": "Prix de gros (DZD)",
+    "retailPrice": "Prix de détail (DZD)",
+    "stockQuantity": "Quantité en stock",
+    "category": "Catégorie",
+    "categoryPlaceholder": "Ex: Électronique",
+    "wilaya": "Wilaya",
+    "selectWilaya": "Sélectionner la wilaya...",
+    "images": "Images du produit",
+    "imagesSelected": "{count} images sélectionnées",
+    "submit": "Ajouter le produit",
+    "submitting": "Ajout du produit...",
+    "success": "Produit ajouté avec succès!",
+    "required": "requis"
+  },
+  "request": {
+    "title": "📝 Demander un produit non disponible",
+    "description": "Vous ne trouvez pas ce que vous cherchez? Dites-nous les spécifications et nous le trouverons pour vous!",
+    "fullName": "Nom complet",
+    "email": "Email",
+    "phone": "Téléphone",
+    "productName": "Nom du produit demandé",
+    "productNamePlaceholder": "Ex: Ordinateur portable Dell Latitude",
+    "specifications": "Spécifications détaillées",
+    "specificationsPlaceholder": "Couleur, taille, modèle, spécifications techniques...",
+    "targetPrice": "Prix cible (DZD)",
+    "wilaya": "Wilaya",
+    "selectWilaya": "Sélectionner la wilaya...",
+    "submit": "Envoyer la demande",
+    "submitting": "Envoi de la demande...",
+    "note": "Nous vous contacterons dans 24-48 heures par email ou téléphone"
+  },
+  "login": {
+    "title": "Bon retour",
+    "description": "Connectez-vous pour continuer sur Parapoly",
+    "email": "Email",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion...",
+    "noAccount": "Vous n'avez pas de compte?",
+    "createAccount": "Créer un nouveau compte",
+    "testAccount": "Compte test: test@parapoly.dz / SecurePassword123"
+  },
+  "register": {
+    "title": "Créer un nouveau compte",
+    "description": "Rejoignez la communauté des entrepreneurs indépendants",
+    "fullName": "Nom complet",
+    "email": "Email",
+    "password": "Mot de passe",
+    "passwordHint": "8 caractères minimum",
+    "phone": "Téléphone",
+    "accountType": "Type de compte",
+    "seller": "Entrepreneur indépendant (Vendeur)",
+    "buyer": "Détaillant (Acheteur)",
+    "wilaya": "Wilaya",
+    "selectWilaya": "Sélectionner la wilaya...",
+    "submit": "Créer le compte",
+    "submitting": "Création du compte...",
+    "hasAccount": "Vous avez déjà un compte?",
+    "login": "Se connecter"
+  },
+  "footer": {
+    "description": "Plateforme des entrepreneurs indépendants en Algérie. Nous connectons les entrepreneurs avec les détaillants aux prix de gros de manière sûre et fiable.",
+    "quickLinks": "Liens rapides",
+    "contact": "Contactez-nous",
+    "rights": "Tous droits réservés."
+  },
+  "notifyButton": {
+    "title": "Notify me when available",
+    "emailPlaceholder": "Email",
+    "phonePlaceholder": "Téléphone (optionnel)",
+    "description": "Entrez votre email et nous vous informerons dès que le produit sera disponible:",
+    "submit": "Envoyer",
+    "submitting": "Envoi...",
+    "cancel": "Annuler",
+    "success": "Inscription réussie!",
+    "successDescription": "Nous vous informerons dès que le produit sera disponible"
+  },
+  "productCard": {
+    "wholesalePrice": "Prix de gros",
+    "retailPrice": "Prix de détail",
+    "pieces": "pièces",
+    "available": "Disponible",
+    "outOfStock": "Rupture",
+    "outOfStockBadge": "Rupture de stock",
+    "notifyMe": "Notify me when available",
+    "viewDetails": "Voir les détails",
+    "defaultDescription": "Produit de haute qualité d'un entrepreneur indépendant fiable"
+  }, 
+   "dashboard": {
+    "welcome": "Bonjour, {name}",
+    "contractor": "Entrepreneur",
+    "seller": "Entrepreneur indépendant",
+    "admin": "Administrateur",
+    "buyer": "Détaillant",
+    "addProduct": "Ajouter un produit",
+    "logout": "Déconnexion",
+    "loading": "Chargement...",
+    "myProducts": "Mes produits",
+    "piecesAvailable": "pièces disponibles",
+    "productsAvailable": "produits disponibles",
+    "verificationStatus": "Statut de vérification",
+    "productCount": "produits",
+    "noProducts": "Vous n'avez pas encore ajouté de produit",
+    "noProductsDesc": "Commencez par afficher votre premier produit sur la plateforme",
+    "addFirstProduct": "Ajouter le premier produit",
+    "noImage": "Pas d'image",
+    "noCategory": "Sans catégorie",
+    "stock": "Stock: {count}",
+    "available": "Disponible",
+    "outOfStock": "Rupture"
+  }
+}
