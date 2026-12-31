@@ -1,6 +1,6 @@
 ﻿import "../globals.css";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, unstable_setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locales } from "@/i18n/config";
 import Header from "@/components/Header";
@@ -83,6 +83,9 @@ export default async function RootLayout({
   if (!locales.includes(locale as any)) {
     notFound();
   }
+
+  // ✅ هذا السطر يحل المشكلة
+  unstable_setRequestLocale(locale);
 
   const messages = await getMessages();
   const isRTL = locale === "ar";
