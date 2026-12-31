@@ -21,8 +21,22 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
 
+  // ✅ زر التثبيت
+  const [showInstallBtn, setShowInstallBtn] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+
   useEffect(() => {
     setIsLoggedIn(!!getToken());
+
+    const handler = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setShowInstallBtn(true);
+    };
+
+    window.addEventListener("beforeinstallprompt", handler);
+
+    return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
   function handleLogout() {
@@ -36,6 +50,23 @@ export default function Header() {
     setLangOpen(false);
   }
 
+  // ✅ دالة التثبيت
+  async function handleInstallClick() {
+    if (!deferredPrompt) {
+      router.push("/install");
+      return;
+    }
+
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+
+    if (outcome === "accepted") {
+      setShowInstallBtn(false);
+    }
+
+    setDeferredPrompt(null);
+  }
+
   const currentLocale = LOCALES.find((l) => l.code === locale) || LOCALES[0];
 
   return (
@@ -46,7 +77,7 @@ export default function Header() {
             <Logo size="md" />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-4">
             <Link href="/" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               {t("home")}
             </Link>
@@ -56,6 +87,19 @@ export default function Header() {
             <Link href="/request" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               {t("requestProduct")}
             </Link>
+
+            {/* ✅ زر التثبيت */}
+            {showInstallBtn && (
+              <button
+                onClick={handleInstallClick}
+                className="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-full hover:shadow-lg transition-all font-bold text-sm flex items-center gap-1.5"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                تثبيت
+              </button>
+            )}
 
             {/* ✅ زر تبديل اللغة */}
             <div className="relative">
@@ -128,6 +172,19 @@ export default function Header() {
             <Link href="/" className="block text-gray-700 hover:text-blue-600">{t("home")}</Link>
             <Link href="/products" className="block text-gray-700 hover:text-blue-600">{t("products")}</Link>
             <Link href="/request" className="block text-gray-700 hover:text-blue-600">{t("requestProduct")}</Link>
+
+            {/* ✅ زر التثبيت في قائمة الجوال */}
+            {showInstallBtn && (
+              <button
+                onClick={handleInstallClick}
+                className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                تثبيت التطبيق
+              </button>
+            )}
 
             {/* ✅ زر اللغة في قائمة الجوال */}
             <div className="pt-2 border-t">
