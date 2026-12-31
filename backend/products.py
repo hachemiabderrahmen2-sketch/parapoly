@@ -10,7 +10,8 @@ import cloudinary.uploader
 import os
 from dotenv import load_dotenv
 import uuid
-from typing import List
+import json
+from typing import List, Optional
 
 load_dotenv()
 
@@ -34,7 +35,8 @@ async def create_product(
     retail_price: float = Form(...),
     stock_quantity: int = Form(...),
     category: str = Form(None),
-    wilaya: str = Form(None),  # ✅ إضافة حقل الولاية
+    wilaya: str = Form(None),
+    translations: Optional[str] = Form(None),  # ✅ JSON string للترجمات
     images: List[UploadFile] = File(default=[]),
     current_user: models.User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
@@ -52,6 +54,14 @@ async def create_product(
     # إذا لم يُرسل البائع ولاية المنتج، نأخذها من حسابه تلقائياً
     product_wilaya = wilaya if wilaya else current_user.wilaya
 
+    # ✅ معالجة الترجمات
+    parsed_translations = None
+    if translations:
+        try:
+            parsed_translations = json.loads(translations)
+        except json.JSONDecodeError:
+            raise HTTPException(status_code=400, detail="صيغة الترجمات غير صحيحة")
+
     new_product = models.Product(
         seller_id=current_user.id,
         name=name,
@@ -60,8 +70,9 @@ async def create_product(
         retail_price=retail_price,
         stock_quantity=stock_quantity,
         category=category,
-        wilaya=product_wilaya,  # ✅ حفظ الولاية
-        images=image_urls
+        wilaya=product_wilaya,
+        images=image_urls,
+        translations=parsed_translations  # ✅ حفظ الترجمات
     )
 
     db.add(new_product)
@@ -121,7 +132,6 @@ async def notify_when_available(
     alert_data: schemas.StockAlertCreate,
     db: AsyncSession = Depends(get_db)
 ):
-    # التحقق من وجود المنتج
     result = await db.execute(
         select(models.Product).where(models.Product.id == product_id)
     )
@@ -130,11 +140,9 @@ async def notify_when_available(
     if not product:
         raise HTTPException(status_code=404, detail="المنتج غير موجود")
 
-    # التحقق مما إذا كان المنتج متوفراً بالفعل
     if product.is_available and product.stock_quantity > 0:
         return {"message": "المنتج متاح حالياً! يمكنك شراؤه مباشرة."}
 
-    # إنشاء تنبيه جديد
     new_alert = models.StockAlert(
         product_id=product_id,
         user_email=alert_data.email,

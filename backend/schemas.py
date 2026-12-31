@@ -1,5 +1,5 @@
 from pydantic import BaseModel, EmailStr
-from typing import Optional, List
+from typing import Optional, List, Dict
 import uuid
 
 
@@ -36,7 +36,9 @@ class ProductCreate(BaseModel):
     retail_price: float
     stock_quantity: int
     category: Optional[str] = None
-    wilaya: Optional[str] = None  # ✅ إضافة حقل الولاية
+    wilaya: Optional[str] = None
+    translations: Optional[Dict[str, Dict[str, str]]] = None  # ✅ الترجمات الاختيارية
+    # مثال: {"fr": {"name": "...", "description": "..."}, "en": {"name": "..."}}
 
 
 class ProductResponse(BaseModel):
@@ -48,9 +50,10 @@ class ProductResponse(BaseModel):
     retail_price: float
     stock_quantity: int
     category: Optional[str] = None
-    wilaya: Optional[str] = None  # ✅ إضافة حقل الولاية
+    wilaya: Optional[str] = None
     images: Optional[List[str]] = []
     is_available: bool = True
+    translations: Optional[Dict[str, Dict[str, str]]] = None  # ✅ الترجمات
 
     model_config = {"from_attributes": True}
 

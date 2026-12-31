@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Boolean, DateTime, ForeignKey, Float, Integer, Text
+from sqlalchemy import Column, String, Boolean, DateTime, ForeignKey, Float, Integer, Text, JSON
 from sqlalchemy.dialects.postgresql import UUID, ARRAY
 from sqlalchemy.orm import relationship
 import uuid
@@ -30,16 +30,18 @@ class Product(Base):
     
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     seller_id = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
-    name = Column(String(255), nullable=False)
+    name = Column(String(255), nullable=False)  # الاسم الافتراضي (عربي عادة)
     description = Column(Text, nullable=True)
     wholesale_price = Column(Float, nullable=False)
     retail_price = Column(Float, nullable=False)
     stock_quantity = Column(Integer, nullable=False, default=0)
     category = Column(String(100), nullable=True)
-    wilaya = Column(String(100), nullable=True)  # ✅ إضافة حقل الولاية
+    wilaya = Column(String(100), nullable=True)
     images = Column(ARRAY(String), nullable=True)
     is_available = Column(Boolean, default=True)
     is_trending = Column(Boolean, default=False)
+    translations = Column(JSON, nullable=True)  # ✅ حقل الترجمة الاختيارية
+    # الصيغة: {"fr": {"name": "...", "description": "..."}, "en": {"name": "...", "description": "..."}}
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
