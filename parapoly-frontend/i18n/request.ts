@@ -1,11 +1,13 @@
 import { getRequestConfig } from "next-intl/server";
-import { locales, defaultLocale } from "./config";
+import { locales } from "./config";
+import { notFound } from "next/navigation";
 
 export default getRequestConfig(async ({ locale }) => {
-  const validLocale = locales.includes(locale as any) ? locale : defaultLocale;
+  if (!locales.includes(locale as any)) {
+    notFound();
+  }
 
   return {
-    locale: validLocale,
-    messages: (await import(`../messages/${validLocale}.json`)).default,
+    messages: (await import(`../messages/${locale}.json`)).default,
   };
 });
