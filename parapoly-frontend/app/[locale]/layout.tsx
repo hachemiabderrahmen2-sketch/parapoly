@@ -1,4 +1,4 @@
-import "../globals.css";
+﻿import "../globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -14,16 +14,8 @@ export const metadata = {
   description:
     "معرض منتجات المقاولين الذاتيين في الجزائر - أسعار الجملة والتجزئة. ابدأ تجارتك بذكاء مع Parapoly.",
   keywords: [
-    "مقاول ذاتي",
-    "الجزائر",
-    "تجارة",
-    "منتجات",
-    "جملة",
-    "تجزئة",
-    "Parapoly",
-    "parapoly",
-    "entrepreneur",
-    "Algérie",
+    "مقاول ذاتي", "الجزائر", "تجارة", "منتجات", "جملة", "تجزئة",
+    "Parapoly", "parapoly", "entrepreneur", "Algérie",
   ],
   authors: [{ name: "Parapoly Team" }],
   creator: "Parapoly",
@@ -34,8 +26,7 @@ export const metadata = {
     url: "https://parapoly-eta.vercel.app",
     siteName: "Parapoly",
     title: "Parapoly - منصة المقاولين الذاتيين في الجزائر",
-    description:
-      "معرض منتجات المقاولين الذاتيين في الجزائر - أسعار الجملة والتجزئة",
+    description: "معرض منتجات المقاولين الذاتيين في الجزائر - أسعار الجملة والتجزئة",
     images: [
       {
         url: "https://parapoly-eta.vercel.app/og-image.png",
@@ -48,8 +39,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Parapoly - منصة المقاولين الذاتيين",
-    description:
-      "معرض منتجات المقاولين الذاتيين في الجزائر - أسعار الجملة والتجزئة",
+    description: "معرض منتجات المقاولين الذاتيين في الجزائر - أسعار الجملة والتجزئة",
     images: ["https://parapoly-eta.vercel.app/og-image.png"],
   },
   robots: {
@@ -94,13 +84,13 @@ export default async function RootLayout({
     notFound();
   }
 
-  const messages = await getMessages({ locale });
+  const messages = await getMessages();
   const isRTL = locale === "ar";
 
   return (
     <html lang={locale} dir={isRTL ? "rtl" : "ltr"} suppressHydrationWarning>
       <body className="font-sans antialiased bg-gray-50" suppressHydrationWarning>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider messages={messages}>
           <div className="flex flex-col min-h-screen">
             <Header />
             <main className="flex-1">{children}</main>
