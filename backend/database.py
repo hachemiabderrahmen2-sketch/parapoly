@@ -14,14 +14,14 @@ ssl_context = ssl.create_default_context()
 ssl_context.check_hostname = False
 ssl_context.verify_mode = ssl.CERT_NONE
 
-# NullPool = لا إعادة استخدام للاتصالات = حل نهائي لمشكلة PgBouncer
 engine = create_async_engine(
     DATABASE_URL,
     echo=False,
     poolclass=NullPool,
+    pool_pre_ping=True,
     connect_args={
         "ssl": ssl_context,
-        "statement_cache_size": 0,
+        "statement_cache_size": 0,  # ✅ integer وليس string
     }
 )
 
