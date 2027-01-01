@@ -20,18 +20,16 @@ export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-
-  // ✅ زر التثبيت
-  const [showInstallBtn, setShowInstallBtn] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     setIsLoggedIn(!!getToken());
 
     const handler = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      setShowInstallBtn(true);
     };
 
     window.addEventListener("beforeinstallprompt", handler);
@@ -50,7 +48,6 @@ export default function Header() {
     setLangOpen(false);
   }
 
-  // ✅ دالة التثبيت
   async function handleInstallClick() {
     if (!deferredPrompt) {
       router.push("/install");
@@ -61,10 +58,8 @@ export default function Header() {
     const { outcome } = await deferredPrompt.userChoice;
 
     if (outcome === "accepted") {
-      setShowInstallBtn(false);
+      setDeferredPrompt(null);
     }
-
-    setDeferredPrompt(null);
   }
 
   const currentLocale = LOCALES.find((l) => l.code === locale) || LOCALES[0];
@@ -77,7 +72,7 @@ export default function Header() {
             <Logo size="md" />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-4">
+          <nav className={`hidden md:flex items-center gap-4 ${mounted ? "" : "opacity-0"}`}>
             <Link href="/" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               {t("home")}
             </Link>
@@ -88,8 +83,8 @@ export default function Header() {
               {t("requestProduct")}
             </Link>
 
-            {/* ✅ زر التثبيت */}
-            {showInstallBtn && (
+            {/* ✅ زر التثبيت - يظهر دائماً */}
+            {mounted && (
               <button
                 onClick={handleInstallClick}
                 className="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-full hover:shadow-lg transition-all font-bold text-sm flex items-center gap-1.5"
@@ -133,7 +128,7 @@ export default function Header() {
               )}
             </div>
 
-            {isLoggedIn ? (
+            {mounted && (isLoggedIn ? (
               <>
                 <Link href="/add-product" className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-5 py-2 rounded-full hover:shadow-lg transition-all font-bold">
                   + {t("addProduct")}
@@ -154,7 +149,7 @@ export default function Header() {
                   {t("register")}
                 </Link>
               </>
-            )}
+            ))}
           </nav>
 
           <button
@@ -173,8 +168,8 @@ export default function Header() {
             <Link href="/products" className="block text-gray-700 hover:text-blue-600">{t("products")}</Link>
             <Link href="/request" className="block text-gray-700 hover:text-blue-600">{t("requestProduct")}</Link>
 
-            {/* ✅ زر التثبيت في قائمة الجوال */}
-            {showInstallBtn && (
+            {/* ✅ زر التثبيت في قائمة الجوال - يظهر دائماً */}
+            {mounted && (
               <button
                 onClick={handleInstallClick}
                 className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2"
@@ -206,7 +201,7 @@ export default function Header() {
               </div>
             </div>
 
-            {isLoggedIn ? (
+            {mounted && (isLoggedIn ? (
               <>
                 <Link href="/add-product" className="block text-blue-600 font-bold">+ {t("addProduct")}</Link>
                 <button onClick={handleLogout} className="block text-red-600">{t("logout")}</button>
@@ -216,7 +211,7 @@ export default function Header() {
                 <Link href="/login" className="block text-gray-700 hover:text-blue-600">{t("login")}</Link>
                 <Link href="/register" className="block text-blue-600 font-bold">{t("register")}</Link>
               </>
-            )}
+            ))}
           </nav>
         )}
       </div>
