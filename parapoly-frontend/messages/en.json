@@ -217,4 +217,21 @@
     "available": "Available",
     "outOfStock": "Out of Stock"
   }
+  ,
+  "install": {
+    "title": "Install Parapoly",
+    "subtitle": "Install the app for quick access",
+    "installBtn": "⬇️ Install Now",
+    "installing": "⏳ Installing...",
+    "installed": "Installed!",
+    "installedDesc": "Find the Parapoly icon on your home screen",
+    "features": "✨ App Features",
+    "feature1": "Quick one-tap access",
+    "feature2": "Real app experience",
+    "feature3": "Works offline",
+    "share": "📤 Share the app",
+    "copy": "📋 Copy",
+    "copied": "✅ Copied!",
+    "back": "← Back to Home"
+  }
 }

@@ -217,4 +217,21 @@
     "available": "Disponible",
     "outOfStock": "Rupture"
   }
+  ,
+  "install": {
+    "title": "Installer Parapoly",
+    "subtitle": "Installez l'application pour un accès rapide",
+    "installBtn": "⬇️ Installer maintenant",
+    "installing": "⏳ Installation...",
+    "installed": "Installé !",
+    "installedDesc": "Cherchez l'icône Parapoly sur votre écran d'accueil",
+    "features": "✨ Avantages de l'application",
+    "feature1": "Accès rapide en un clic",
+    "feature2": "Expérience d'application réelle",
+    "feature3": "Fonctionne hors ligne",
+    "share": "📤 Partager l'application",
+    "copy": "📋 Copier",
+    "copied": "✅ Copié !",
+    "back": "← Retour à l'accueil"
+  }
 }
