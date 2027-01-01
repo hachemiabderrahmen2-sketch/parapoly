@@ -1,14 +1,24 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/routing";
 import { useState, useEffect } from "react";
+import { Link } from "@/i18n/routing";
 
 export default function InstallPage() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [installed, setInstalled] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [device, setDevice] = useState("unknown");
+  const [isWhatsApp, setIsWhatsApp] = useState(false);
 
   useEffect(() => {
+    const ua = navigator.userAgent;
+
+    if (/Android/i.test(ua)) setDevice("android");
+    else if (/iPhone|iPad|iPod/i.test(ua)) setDevice("ios");
+    else setDevice("desktop");
+
+    if (/WhatsApp/i.test(ua)) setIsWhatsApp(true);
+
     const handler = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
@@ -16,130 +26,157 @@ export default function InstallPage() {
 
     window.addEventListener("beforeinstallprompt", handler);
 
+    window.addEventListener("appinstalled", () => {
+      setInstalled(true);
+      setDeferredPrompt(null);
+    });
+
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
   async function handleInstall() {
-    if (!deferredPrompt) {
-      alert("افتح قائمة المتصفح واختر 'إضافة إلى الشاشة الرئيسية'");
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") setInstalled(true);
+      setDeferredPrompt(null);
       return;
     }
 
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-
-    if (outcome === "accepted") {
-      setInstalled(true);
-    }
-
-    setDeferredPrompt(null);
+    // لا يوجد prompt → افتح في المتصفح الخارجي
+    const url = window.location.href;
+    window.open(url, "_blank");
+    alert("إذا لم تظهر نافذة التثبيت، افتح القائمة ⋮ ثم اختر: إضافة إلى الشاشة الرئيسية");
   }
 
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  const isAndroid = /Android/.test(navigator.userAgent);
+  function copyLink() {
+    const link = "https://parapoly-eta.vercel.app/ar/install";
+    navigator.clipboard.writeText(link);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  function openInChrome() {
+    const url = window.location.href;
+    window.open("intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end");
+  }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
+    <div className="max-w-3xl mx-auto px-4 py-10">
       <div className="text-center mb-8">
         <div className="w-24 h-24 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-3xl mx-auto mb-4 flex items-center justify-center shadow-xl">
           <span className="text-white font-bold text-5xl">P</span>
         </div>
         <h1 className="text-3xl font-bold text-gray-800 mb-2">
-          {isIOS
-            ? "تثبيت Parapoly على iPhone"
-            : isAndroid
-            ? "تثبيت Parapoly على Android"
-            : "تثبيت Parapoly"}
+          تثبيت Parapoly
         </h1>
         <p className="text-gray-600">
           ثبّت التطبيق للوصول السريع دون فتح المتصفح
         </p>
       </div>
 
-      {/* زر التثبيت المباشر */}
-      {deferredPrompt && !installed && (
-        <div className="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl p-6 text-white text-center mb-8 shadow-xl">
-          <h2 className="text-xl font-bold mb-3">📱 تثبيت سريع</h2>
-          <p className="mb-4 text-blue-100">اضغط الزر أدناه لتثبيت التطبيق فوراً</p>
+      {/* ⚠️ تنبيه WhatsApp */}
+      {isWhatsApp && (
+        <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 mb-6 text-center">
+          <div className="text-4xl mb-2">⚠️</div>
+          <h2 className="text-lg font-bold text-amber-800 mb-2">
+            أنت تفتح من داخل WhatsApp
+          </h2>
+          <p className="text-amber-700 mb-4 text-sm">
+            التثبيت المباشر لا يعمل داخل WhatsApp. افتح الرابط في Chrome أولاً.
+          </p>
           <button
-            onClick={handleInstall}
-            className="bg-white text-blue-700 px-8 py-3 rounded-xl font-bold hover:bg-blue-50 transition-all shadow-lg"
+            onClick={openInChrome}
+            className="bg-amber-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-amber-700 transition-colors"
           >
-            ⬇️ تثبيت التطبيق الآن
+            🌐 فتح في Chrome
           </button>
         </div>
       )}
 
+      {/* ✅ تم التثبيت */}
       {installed && (
-        <div className="bg-green-50 border border-green-200 rounded-2xl p-6 text-center mb-8">
+        <div className="bg-green-50 border border-green-200 rounded-2xl p-6 text-center mb-6">
           <div className="text-5xl mb-3">✅</div>
           <h2 className="text-xl font-bold text-green-800 mb-2">تم التثبيت بنجاح!</h2>
           <p className="text-green-700">ابحث عن أيقونة Parapoly على شاشتك الرئيسية</p>
         </div>
       )}
 
-      {/* تعليمات حسب الجهاز */}
+      {/* 📱 زر التثبيت الرئيسي */}
+      {!installed && (
+        <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-6 text-white text-center mb-6 shadow-xl">
+          <h2 className="text-xl font-bold mb-2">📲 تثبيت سريع</h2>
+          <p className="mb-4 text-green-50 text-sm">
+            {deferredPrompt
+              ? "اضغط الزر لتثبيت التطبيق فوراً"
+              : "اضغط الزر للمحاولة، أو استخدم الخطوات بالأسفل"}
+          </p>
+          <button
+            onClick={handleInstall}
+            className="bg-white text-green-700 px-8 py-3 rounded-xl font-bold hover:bg-green-50 transition-all shadow-lg"
+          >
+            ⬇️ تثبيت التطبيق الآن
+          </button>
+        </div>
+      )}
+
+      {/* 📋 خطوات حسب الجهاز */}
       <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-        {isIOS ? (
+        {device === "ios" ? (
           <>
-            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-              <span className="text-2xl">🍎</span> خطوات التثبيت على iPhone/iPad
-            </h2>
+            <h2 className="text-xl font-bold text-gray-800 mb-4">🍎 خطوات التثبيت على iPhone</h2>
             <ol className="space-y-4">
               <li className="flex gap-3">
                 <span className="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">1</span>
-                <p className="text-gray-700">اضغط على زر <strong>المشاركة</strong> (مربع مع سهم لأعلى) في أسفل Safari</p>
+                <p className="text-gray-700">افتح الرابط في <strong>Safari</strong> (ليس Chrome)</p>
               </li>
               <li className="flex gap-3">
                 <span className="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">2</span>
-                <p className="text-gray-700">مرر للأسفل واختر <strong>"إضافة إلى الشاشة الرئيسية"</strong></p>
+                <p className="text-gray-700">اضغط زر <strong>المشاركة</strong> (مربع مع سهم لأعلى)</p>
               </li>
               <li className="flex gap-3">
                 <span className="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">3</span>
-                <p className="text-gray-700">اضغط <strong>"إضافة"</strong> في الزاوية العلوية</p>
+                <p className="text-gray-700">اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong></p>
               </li>
             </ol>
           </>
-        ) : isAndroid ? (
+        ) : device === "android" ? (
           <>
-            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-              <span className="text-2xl">🤖</span> خطوات التثبيت على Android
-            </h2>
+            <h2 className="text-xl font-bold text-gray-800 mb-4">🤖 خطوات التثبيت على Android</h2>
             <ol className="space-y-4">
               <li className="flex gap-3">
                 <span className="bg-green-100 text-green-700 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">1</span>
-                <p className="text-gray-700">اضغط على <strong>⋮</strong> (ثلاث نقاط) في أعلى Chrome</p>
+                <p className="text-gray-700">افتح الرابط في <strong>Chrome</strong></p>
               </li>
               <li className="flex gap-3">
                 <span className="bg-green-100 text-green-700 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">2</span>
-                <p className="text-gray-700">اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong> أو <strong>"تثبيت التطبيق"</strong></p>
+                <p className="text-gray-700">اضغط <strong>⋮</strong> ثم <strong>"تثبيت التطبيق"</strong></p>
               </li>
               <li className="flex gap-3">
                 <span className="bg-green-100 text-green-700 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">3</span>
-                <p className="text-gray-700">اضغط <strong>"تثبيت"</strong> في النافذة المنبثقة</p>
+                <p className="text-gray-700">اضغط <strong>"تثبيت"</strong></p>
               </li>
             </ol>
           </>
         ) : (
           <>
-            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-              <span className="text-2xl">💻</span> التثبيت على الكمبيوتر
-            </h2>
+            <h2 className="text-xl font-bold text-gray-800 mb-4">💻 التثبيت على الكمبيوتر</h2>
             <ol className="space-y-4">
               <li className="flex gap-3">
                 <span className="bg-purple-100 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">1</span>
-                <p className="text-gray-700">في Chrome/Edge، اضغط على أيقونة <strong>⊕</strong> في شريط العنوان</p>
+                <p className="text-gray-700">في Chrome/Edge، اضغط أيقونة <strong>⊕</strong> في شريط العنوان</p>
               </li>
               <li className="flex gap-3">
                 <span className="bg-purple-100 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">2</span>
-                <p className="text-gray-700">أو اضغط <strong>⋮</strong> → <strong>"تثبيت Parapoly"</strong></p>
+                <p className="text-gray-700">أو <strong>⋮</strong> → <strong>"تثبيت Parapoly"</strong></p>
               </li>
             </ol>
           </>
         )}
       </div>
 
-      {/* مميزات التطبيق */}
+      {/* ✨ المميزات */}
       <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 mb-6">
         <h2 className="text-xl font-bold text-gray-800 mb-4">✨ مميزات التطبيق</h2>
         <ul className="space-y-3">
@@ -149,11 +186,7 @@ export default function InstallPage() {
           </li>
           <li className="flex items-start gap-2">
             <span className="text-green-600 text-xl">✓</span>
-            <span className="text-gray-700">يعمل بدون شريط المتصفح (تجربة تطبيق حقيقي)</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-green-600 text-xl">✓</span>
-            <span className="text-gray-700">تحميل أسرع مع التخزين المؤقت</span>
+            <span className="text-gray-700">تجربة تطبيق حقيقي بدون شريط المتصفح</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-green-600 text-xl">✓</span>
@@ -162,33 +195,27 @@ export default function InstallPage() {
         </ul>
       </div>
 
-      {/* رابط مشاركة */}
+      {/* 📤 مشاركة */}
       <div className="bg-white rounded-2xl shadow-lg p-6 text-center">
         <h3 className="font-bold text-gray-800 mb-3">📤 شارك التطبيق مع الآخرين</h3>
         <div className="flex gap-2">
           <input
             type="text"
             readOnly
-            value="https://parapoly-eta.vercel.app/install"
+            value="https://parapoly-eta.vercel.app/ar/install"
             className="flex-1 px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-sm"
           />
           <button
-            onClick={() => {
-              navigator.clipboard.writeText("https://parapoly-eta.vercel.app/install");
-              alert("تم نسخ الرابط!");
-            }}
+            onClick={copyLink}
             className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-bold"
           >
-            📋 نسخ
+            {copied ? "✅ تم" : "📋 نسخ"}
           </button>
         </div>
       </div>
 
       <div className="text-center mt-8">
-        <Link
-          href="/"
-          className="text-blue-600 hover:text-blue-700 font-bold"
-        >
+        <Link href="/" className="text-blue-600 hover:text-blue-700 font-bold">
           ← العودة للرئيسية
         </Link>
       </div>
