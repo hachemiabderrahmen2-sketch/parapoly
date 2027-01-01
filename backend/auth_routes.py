@@ -3,11 +3,72 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from datetime import timedelta
+from passlib.context import CryptContext
+import dns.resolver
 import models
+from schemas import UserCreate, UserResponse
 from database import get_db
 from auth import verify_password, create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES, Token, get_current_user
 
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
+
+
+def validate_email_domain(email: str) -> bool:
+    """التحقق من أن نطاق البريد يستقبل رسائل فعلية"""
+    try:
+        domain = email.split("@")[1]
+        mx_records = dns.resolver.resolve(domain, "MX")
+        return len(mx_records) > 0
+    except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer, dns.resolver.NoNameservers):
+        return False
+    except Exception:
+        return False
+
+
+@router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+async def register_user(
+    user_data: UserCreate,
+    db: AsyncSession = Depends(get_db)
+):
+    # التحقق من صحة النطاق
+    if not validate_email_domain(user_data.email):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="البريد الإلكتروني غير صالح أو النطاق غير موجود"
+        )
+
+    # فحص إن كان البريد مسجلاً مسبقاً
+    existing = await db.execute(
+        select(models.User).where(models.User.email == user_data.email)
+    )
+    if existing.scalar_one_or_none():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="هذا البريد الإلكتروني مسجل مسبقاً"
+        )
+
+    # تشفير كلمة المرور
+    hashed_password = pwd_context.hash(user_data.password)
+
+    # إنشاء المستخدم
+    new_user = models.User(
+        email=user_data.email,
+        password_hash=hashed_password,
+        full_name=user_data.full_name,
+        phone=user_data.phone,
+        role=user_data.role,
+        wilaya=user_data.wilaya,
+        is_verified=False,
+    )
+
+    db.add(new_user)
+    await db.commit()
+    await db.refresh(new_user)
+
+    return new_user
+
 
 @router.post("/login", response_model=Token)
 async def login(
@@ -33,6 +94,7 @@ async def login(
     )
     
     return {"access_token": access_token, "token_type": "bearer"}
+
 
 @router.get("/me")
 async def get_current_user_info(

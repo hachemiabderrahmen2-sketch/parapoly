@@ -8,14 +8,15 @@
     "products": "Produits",
     "requestProduct": "Demander un produit",
     "addProduct": "Ajouter un produit",
-    "login": "Connexion",
+    "login": "Se connecter",
     "register": "Créer un compte",
-    "logout": "Déconnexion"
+    "logout": "Déconnexion",
+    "install": "Installer"
   },
   "home": {
     "hero": {
       "badge": "La première plateforme des entrepreneurs indépendants en Algérie",
-      "title": "Commencez votre commerce intelligemment",
+      "title": "Lancez votre commerce intelligemment",
       "subtitle": "avec Parapoly",
       "description": "Découvrez les meilleurs produits aux prix de gros d'entrepreneurs indépendants vérifiés. Connectez-vous avec des détaillants dans toutes les wilayas d'Algérie.",
       "browseProducts": "Parcourir les produits",
@@ -166,7 +167,7 @@
     "login": "Se connecter"
   },
   "footer": {
-    "description": "Plateforme des entrepreneurs indépendants en Algérie. Nous connectons les entrepreneurs avec les détaillants aux prix de gros de manière sûre et fiable.",
+    "description": "Plateforme des entrepreneurs indépendants en Algérie. Nous connectons les entrepreneurs et les détaillants aux prix de gros de manière sûre et fiable.",
     "quickLinks": "Liens rapides",
     "contact": "Contactez-nous",
     "rights": "Tous droits réservés."
@@ -191,9 +192,9 @@
     "outOfStockBadge": "Rupture de stock",
     "notifyMe": "Notify me when available",
     "viewDetails": "Voir les détails",
-    "defaultDescription": "Produit de haute qualité d'un entrepreneur indépendant fiable"
-  }, 
-   "dashboard": {
+    "defaultDescription": "Produit de haute qualité d'un entrepreneur indépendant vérifié"
+  },
+  "dashboard": {
     "welcome": "Bonjour, {name}",
     "contractor": "Entrepreneur",
     "seller": "Entrepreneur indépendant",

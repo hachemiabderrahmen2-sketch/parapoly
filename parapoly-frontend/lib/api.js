@@ -61,7 +61,7 @@ export async function login(email, password) {
 }
 
 export async function register(userData) {
-  const res = await fetch(`${API_BASE_URL}/api/users/`, {
+  const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(userData),

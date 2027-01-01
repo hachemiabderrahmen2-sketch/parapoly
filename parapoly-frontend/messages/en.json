@@ -6,20 +6,21 @@
   "nav": {
     "home": "Home",
     "products": "Products",
-    "requestProduct": "Request Product",
-    "addProduct": "Add Product",
+    "requestProduct": "Request a product",
+    "addProduct": "Add product",
     "login": "Login",
-    "register": "Register",
-    "logout": "Logout"
+    "register": "Create account",
+    "logout": "Logout",
+    "install": "Install"
   },
   "home": {
     "hero": {
-      "badge": "The first platform for independent entrepreneurs in Algeria",
+      "badge": "The first independent entrepreneurs platform in Algeria",
       "title": "Start your business smartly",
       "subtitle": "with Parapoly",
-      "description": "Discover the best products at wholesale prices from verified independent entrepreneurs. Connect with retailers across all Algerian wilayas.",
-      "browseProducts": "Browse Products",
-      "joinNow": "Join Us Now"
+      "description": "Discover the best products at wholesale prices from verified independent entrepreneurs. Connect with retailers across all wilayas of Algeria.",
+      "browseProducts": "Browse products",
+      "joinNow": "Join us now"
     },
     "stats": {
       "products": "products available",
@@ -28,14 +29,14 @@
       "transactions": "successful transactions"
     },
     "latestProducts": {
-      "title": "Latest Products",
+      "title": "Latest products",
       "description": "Browse the latest products added by independent entrepreneurs",
-      "viewAll": "View All",
+      "viewAll": "View all",
       "loading": "Loading products...",
       "error": "Failed to load products. Make sure the Backend is running.",
       "noProducts": "No products currently",
-      "beFirst": "Be the first to add a product to the platform!",
-      "addProduct": "Add Product"
+      "beFirst": "Be the first to add a product on the platform!",
+      "addProduct": "Add product"
     },
     "features": {
       "title": "Why <brand>Parapoly</brand>?",
@@ -59,13 +60,13 @@
     "search": "Search",
     "searchPlaceholder": "Search for a product or category...",
     "category": "Category",
-    "allCategories": "All Categories",
+    "allCategories": "All categories",
     "wilaya": "Wilaya",
-    "allWilayas": "All Wilayas",
+    "allWilayas": "All wilayas",
     "price": "Price (DZD)",
     "from": "From",
     "to": "To",
-    "resetFilters": "Reset Filters",
+    "resetFilters": "Reset filters",
     "results": "products",
     "loading": "Loading...",
     "noResults": "No products match your search"
@@ -166,7 +167,7 @@
     "login": "Login"
   },
   "footer": {
-    "description": "Independent entrepreneurs platform in Algeria. We connect entrepreneurs with retailers at wholesale prices in a safe and reliable way.",
+    "description": "Independent entrepreneurs platform in Algeria. We connect entrepreneurs and retailers at wholesale prices in a safe and reliable way.",
     "quickLinks": "Quick Links",
     "contact": "Contact Us",
     "rights": "All rights reserved."
@@ -175,25 +176,25 @@
     "title": "Notify me when available",
     "emailPlaceholder": "Email",
     "phonePlaceholder": "Phone (optional)",
-    "description": "Enter your email and we'll notify you when the product is available:",
+    "description": "Enter your email and we'll notify you as soon as the product is available:",
     "submit": "Submit",
     "submitting": "Submitting...",
     "cancel": "Cancel",
     "success": "Successfully registered!",
-    "successDescription": "We'll notify you when the product is available"
+    "successDescription": "We'll notify you as soon as the product is available"
   },
   "productCard": {
     "wholesalePrice": "Wholesale Price",
     "retailPrice": "Retail Price",
     "pieces": "pieces",
     "available": "Available",
-    "outOfStock": "Out of Stock",
-    "outOfStockBadge": "Out of Stock",
+    "outOfStock": "Out of stock",
+    "outOfStockBadge": "Out of stock",
     "notifyMe": "Notify me when available",
-    "viewDetails": "View Details",
-    "defaultDescription": "High-quality product from a reliable independent entrepreneur"
-  }, 
-     "dashboard": {
+    "viewDetails": "View details",
+    "defaultDescription": "High quality product from a verified independent entrepreneur"
+  },
+  "dashboard": {
     "welcome": "Welcome, {name}",
     "contractor": "Contractor",
     "seller": "Independent Entrepreneur",

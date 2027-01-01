@@ -10,7 +10,8 @@
     "addProduct": "إضافة منتج",
     "login": "تسجيل الدخول",
     "register": "إنشاء حساب",
-    "logout": "خروج"
+    "logout": "خروج",
+    "install": "تثبيت"
   },
   "home": {
     "hero": {
