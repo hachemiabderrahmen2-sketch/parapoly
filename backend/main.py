@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from database import engine, Base
 from products import router as products_router
 from auth_routes import router as auth_router
+from users_routes import router as users_router
 
 app = FastAPI(
     title="Parapoly API",
@@ -10,13 +11,12 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# حل مشكلة CORS - يسمح لأي مصدر بالاتصال (للتطوير)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:3000",      # للتطوير المحلي
-        "https://parapoly-eta.vercel.app", # رابط الواجهة المستقبل (سنعرفه لاحقاً)
-        "https://parapoly.onrender.com" # رابط السيرفر نفسه
+        "http://localhost:3000",
+        "https://parapoly-eta.vercel.app",
+        "https://parapoly.onrender.com"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -25,6 +25,7 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(products_router)
+app.include_router(users_router)  # ✅ جديد
 
 @app.on_event("startup")
 async def startup():
