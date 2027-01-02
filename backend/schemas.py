@@ -3,9 +3,6 @@ from typing import Optional, List, Dict
 import uuid
 
 
-# ==========================================
-# User Schemas
-# ==========================================
 class UserCreate(BaseModel):
     email: EmailStr
     password: str
@@ -22,23 +19,21 @@ class UserResponse(BaseModel):
     role: str
     wilaya: Optional[str] = None
     is_verified: bool
+    phone: Optional[str] = None  # ✅ أضفنا phone
 
     model_config = {"from_attributes": True}
 
 
-# ==========================================
-# Product Schemas
-# ==========================================
 class ProductCreate(BaseModel):
     name: str
     description: Optional[str] = None
     wholesale_price: float
     retail_price: float
     stock_quantity: int
+    min_order_quantity: int = 1  # ✅ جديد
     category: Optional[str] = None
     wilaya: Optional[str] = None
-    translations: Optional[Dict[str, Dict[str, str]]] = None  # ✅ الترجمات الاختيارية
-    # مثال: {"fr": {"name": "...", "description": "..."}, "en": {"name": "..."}}
+    translations: Optional[Dict[str, Dict[str, str]]] = None
 
 
 class ProductResponse(BaseModel):
@@ -49,18 +44,16 @@ class ProductResponse(BaseModel):
     wholesale_price: float
     retail_price: float
     stock_quantity: int
+    min_order_quantity: int = 1  # ✅ جديد
     category: Optional[str] = None
     wilaya: Optional[str] = None
     images: Optional[List[str]] = []
     is_available: bool = True
-    translations: Optional[Dict[str, Dict[str, str]]] = None  # ✅ الترجمات
+    translations: Optional[Dict[str, Dict[str, str]]] = None
 
     model_config = {"from_attributes": True}
 
 
-# ==========================================
-# Stock Alert Schemas
-# ==========================================
 class StockAlertCreate(BaseModel):
     email: EmailStr
     phone: Optional[str] = None
@@ -76,9 +69,6 @@ class StockAlertResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
-# ==========================================
-# Product Request Schemas
-# ==========================================
 class ProductRequestCreate(BaseModel):
     name: str
     email: EmailStr

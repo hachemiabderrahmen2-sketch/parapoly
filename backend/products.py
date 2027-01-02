@@ -24,9 +24,6 @@ cloudinary.config(
 router = APIRouter(prefix="/api/products", tags=["Products"])
 
 
-# ==========================================
-# 1. إنشاء منتج جديد
-# ==========================================
 @router.post("/", response_model=schemas.ProductResponse, status_code=201)
 async def create_product(
     name: str = Form(...),
@@ -34,9 +31,10 @@ async def create_product(
     wholesale_price: float = Form(...),
     retail_price: float = Form(...),
     stock_quantity: int = Form(...),
+    min_order_quantity: int = Form(1),  # ✅ جديد
     category: str = Form(None),
     wilaya: str = Form(None),
-    translations: Optional[str] = Form(None),  # ✅ JSON string للترجمات
+    translations: Optional[str] = Form(None),
     images: List[UploadFile] = File(default=[]),
     current_user: models.User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
@@ -51,10 +49,8 @@ async def create_product(
         )
         image_urls.append(upload_result["secure_url"])
 
-    # إذا لم يُرسل البائع ولاية المنتج، نأخذها من حسابه تلقائياً
     product_wilaya = wilaya if wilaya else current_user.wilaya
 
-    # ✅ معالجة الترجمات
     parsed_translations = None
     if translations:
         try:
@@ -69,10 +65,11 @@ async def create_product(
         wholesale_price=wholesale_price,
         retail_price=retail_price,
         stock_quantity=stock_quantity,
+        min_order_quantity=min_order_quantity,  # ✅ جديد
         category=category,
         wilaya=product_wilaya,
         images=image_urls,
-        translations=parsed_translations  # ✅ حفظ الترجمات
+        translations=parsed_translations
     )
 
     db.add(new_product)
@@ -82,9 +79,6 @@ async def create_product(
     return new_product
 
 
-# ==========================================
-# 2. جلب جميع المنتجات (عام)
-# ==========================================
 @router.get("/", response_model=List[schemas.ProductResponse])
 async def get_all_products(db: AsyncSession = Depends(get_db)):
     result = await db.execute(
@@ -93,9 +87,6 @@ async def get_all_products(db: AsyncSession = Depends(get_db)):
     return result.scalars().all()
 
 
-# ==========================================
-# 3. جلب منتجات المستخدم الحالي
-# ==========================================
 @router.get("/my-products", response_model=List[schemas.ProductResponse])
 async def get_my_products(
     current_user: models.User = Depends(get_current_user),
@@ -107,9 +98,6 @@ async def get_my_products(
     return result.scalars().all()
 
 
-# ==========================================
-# 4. جلب منتج محدد
-# ==========================================
 @router.get("/{product_id}", response_model=schemas.ProductResponse)
 async def get_product_by_id(product_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     result = await db.execute(
@@ -123,9 +111,6 @@ async def get_product_by_id(product_id: uuid.UUID, db: AsyncSession = Depends(ge
     return product
 
 
-# ==========================================
-# 5. تنبيه التوفر (للمنتجات الموجودة لكن نفدت)
-# ==========================================
 @router.post("/{product_id}/notify-me", status_code=201)
 async def notify_when_available(
     product_id: uuid.UUID,
@@ -155,9 +140,6 @@ async def notify_when_available(
     return {"message": "تم تسجيل طلبك بنجاح! سنعلمك فور توفر المنتج."}
 
 
-# ==========================================
-# 6. طلب منتج مخصص (للمنتجات غير المعروضة)
-# ==========================================
 @router.post("/request-product", status_code=201)
 async def request_custom_product(
     request_data: schemas.ProductRequestCreate,

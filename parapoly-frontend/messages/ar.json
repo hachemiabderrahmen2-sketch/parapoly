@@ -90,7 +90,7 @@
     "contactWhatsApp": "تواصل عبر واتساب",
     "contactSeller": "مراسلة البائع",
     "additionalInfo": "معلومات إضافية",
-    "minOrder": "الحد الأدنى للطلب: قطعة واحدة",
+    "minOrder": "الحد الأدنى للطلب",
     "delivery": "التوصيل متاح لجميع الولايات",
     "quality": "ضمان الجودة من المقاول الذاتي",
     "relatedProducts": "قد يعجبك أيضاً",
@@ -118,7 +118,9 @@
     "submit": "إضافة المنتج",
     "submitting": "جاري إضافة المنتج...",
     "success": "تم إضافة المنتج بنجاح!",
-    "required": "مطلوب"
+    "required": "مطلوب",
+    "minOrderQuantity": "الحد الأدنى للطلب (قطع)",
+    "selectCategory": "اختر الفئة..."
   },
   "request": {
     "title": "📝 اطلب منتجاً غير متوفر",

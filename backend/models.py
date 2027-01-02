@@ -21,7 +21,6 @@ class User(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
-    # العلاقات
     products = relationship("Product", back_populates="seller")
 
 
@@ -30,22 +29,21 @@ class Product(Base):
     
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     seller_id = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
-    name = Column(String(255), nullable=False)  # الاسم الافتراضي (عربي عادة)
+    name = Column(String(255), nullable=False)
     description = Column(Text, nullable=True)
     wholesale_price = Column(Float, nullable=False)
     retail_price = Column(Float, nullable=False)
     stock_quantity = Column(Integer, nullable=False, default=0)
+    min_order_quantity = Column(Integer, nullable=False, default=1)  # ✅ جديد
     category = Column(String(100), nullable=True)
     wilaya = Column(String(100), nullable=True)
     images = Column(ARRAY(String), nullable=True)
     is_available = Column(Boolean, default=True)
     is_trending = Column(Boolean, default=False)
-    translations = Column(JSON, nullable=True)  # ✅ حقل الترجمة الاختيارية
-    # الصيغة: {"fr": {"name": "...", "description": "..."}, "en": {"name": "...", "description": "..."}}
+    translations = Column(JSON, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
-    # العلاقات
     seller = relationship("User", back_populates="products")
     stock_alerts = relationship("StockAlert", back_populates="product", cascade="all, delete-orphan")
 
@@ -59,7 +57,6 @@ class StockAlert(Base):
     user_phone = Column(String(20), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    # العلاقة مع المنتج
     product = relationship("Product", back_populates="stock_alerts")
 
 

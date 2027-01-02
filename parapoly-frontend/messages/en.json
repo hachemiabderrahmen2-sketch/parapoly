@@ -90,7 +90,7 @@
     "contactWhatsApp": "Contact via WhatsApp",
     "contactSeller": "Contact Seller",
     "additionalInfo": "Additional Information",
-    "minOrder": "Minimum order: one piece",
+    "minOrder": "Minimum order",
     "delivery": "Delivery available to all wilayas",
     "quality": "Quality guarantee from the independent entrepreneur",
     "relatedProducts": "You may also like",
@@ -118,7 +118,9 @@
     "submit": "Add Product",
     "submitting": "Adding product...",
     "success": "Product added successfully!",
-    "required": "required"
+    "required": "required",
+    "minOrderQuantity": "Minimum order (pieces)",
+    "selectCategory": "choose a category..."
   },
   "request": {
     "title": "📝 Request an Unavailable Product",

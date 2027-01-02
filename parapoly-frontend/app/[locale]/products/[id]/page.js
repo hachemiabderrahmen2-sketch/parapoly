@@ -16,6 +16,7 @@ export default function ProductDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [sellerPhone, setSellerPhone] = useState(null);
 
   useEffect(() => {
     async function loadProduct() {
@@ -24,6 +25,19 @@ export default function ProductDetailsPage() {
         if (!res.ok) throw new Error(t("notFound"));
         const data = await res.json();
         setProduct(data);
+        
+        // ✅ جلب رقم هاتف البائع
+        if (data.seller_id) {
+          try {
+            const sellerRes = await fetch(`${API_BASE_URL}/api/users/${data.seller_id}`);
+            if (sellerRes.ok) {
+              const sellerData = await sellerRes.json();
+              setSellerPhone(sellerData.phone);
+            }
+          } catch (err) {
+            console.error("Failed to fetch seller:", err);
+          }
+        }
       } catch (err) {
         setError(err.message);
       } finally {
@@ -63,10 +77,16 @@ export default function ProductDetailsPage() {
 
   const images = product.images || [];
   const isOutOfStock = product.stock_quantity === 0 || !product.is_available;
+  const minOrder = product.min_order_quantity || 1;
+
+  // ✅ رابط WhatsApp مع رقم البائع
+  const whatsappMessage = `مرحبا، أهتم بمنتجك: ${product.name} بسعر ${product.wholesale_price} دج (الحد الأدنى: ${minOrder} قطع)`;
+  const whatsappUrl = sellerPhone 
+    ? `https://wa.me/${sellerPhone.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappMessage)}`
+    : `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      {/* Breadcrumb */}
       <nav className="mb-6 text-sm text-gray-600">
         <Link href="/" className="hover:text-blue-600">{t("breadcrumb.home")}</Link>
         <span className="mx-2">/</span>
@@ -76,16 +96,10 @@ export default function ProductDetailsPage() {
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* قسم الصور */}
         <div>
-          {/* الصورة الرئيسية */}
           <div className="bg-white rounded-xl overflow-hidden shadow-md mb-4 relative">
             {images.length > 0 ? (
-              <SmartImage
-                src={images[selectedImage]}
-                alt={product.name}
-                className="w-full h-96 object-cover"
-              />
+              <SmartImage src={images[selectedImage]} alt={product.name} className="w-full h-96 object-cover" />
             ) : (
               <div className="w-full h-96 bg-gray-200 flex items-center justify-center">
                 <svg className="w-24 h-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -93,8 +107,6 @@ export default function ProductDetailsPage() {
                 </svg>
               </div>
             )}
-
-            {/* شارة نفاد المخزون */}
             {isOutOfStock && (
               <div className="absolute top-4 right-4 bg-red-500 text-white px-4 py-2 rounded-full font-bold shadow-lg">
                 ⚠️ {t("outOfStock")}
@@ -102,17 +114,10 @@ export default function ProductDetailsPage() {
             )}
           </div>
 
-          {/* الصور المصغرة */}
           {images.length > 1 && (
             <div className="grid grid-cols-4 gap-2">
               {images.map((img, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setSelectedImage(idx)}
-                  className={`border-2 rounded-lg overflow-hidden transition-all ${
-                    selectedImage === idx ? "border-blue-600 scale-105" : "border-gray-200 hover:border-gray-400"
-                  }`}
-                >
+                <button key={idx} onClick={() => setSelectedImage(idx)} className={`border-2 rounded-lg overflow-hidden transition-all ${selectedImage === idx ? "border-blue-600 scale-105" : "border-gray-200 hover:border-gray-400"}`}>
                   <SmartImage src={img} alt={`${t("image")} ${idx + 1}`} className="w-full h-20 object-cover" />
                 </button>
               ))}
@@ -120,16 +125,12 @@ export default function ProductDetailsPage() {
           )}
         </div>
 
-        {/* قسم التفاصيل */}
         <div>
           <div className="bg-white rounded-xl shadow-md p-6">
-            {/* الفئة والحالة والولاية */}
             <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
               <div className="flex flex-wrap gap-2">
                 {product.category && (
-                  <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-bold">
-                    {product.category}
-                  </span>
+                  <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-bold">{product.category}</span>
                 )}
                 {product.wilaya && (
                   <span className="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
@@ -141,68 +142,42 @@ export default function ProductDetailsPage() {
                   </span>
                 )}
               </div>
-              <span className={`px-3 py-1 rounded-full text-sm font-bold ${
-                product.is_available ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
-              }`}>
+              <span className={`px-3 py-1 rounded-full text-sm font-bold ${product.is_available ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
                 {product.is_available ? `✓ ${t("available")}` : `✗ ${t("notAvailable")}`}
               </span>
             </div>
 
-            {/* الاسم */}
-            <h1 className="text-3xl font-bold text-gray-800 mb-4">
-              {product.name}
-            </h1>
+            <h1 className="text-3xl font-bold text-gray-800 mb-4">{product.name}</h1>
+            <p className="text-gray-600 mb-6 leading-relaxed">{product.description || t("noDescription")}</p>
 
-            {/* الوصف */}
-            <p className="text-gray-600 mb-6 leading-relaxed">
-              {product.description || t("noDescription")}
-            </p>
-
-            {/* الأسعار */}
             <div className="bg-gradient-to-br from-blue-50 to-green-50 rounded-xl p-6 mb-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-sm text-gray-600 mb-1">💰 {t("wholesalePrice")}</p>
-                  <p className="text-3xl font-bold text-green-600">
-                    {product.wholesale_price?.toLocaleString()} دج
-                  </p>
+                  <p className="text-3xl font-bold text-green-600">{product.wholesale_price?.toLocaleString()} دج</p>
                 </div>
                 <div>
                   <p className="text-sm text-gray-600 mb-1">🏷️ {t("retailPrice")}</p>
-                  <p className="text-2xl font-bold text-blue-600">
-                    {product.retail_price?.toLocaleString()} دج
-                  </p>
+                  <p className="text-2xl font-bold text-blue-600">{product.retail_price?.toLocaleString()} دج</p>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-gray-200">
                 <p className="text-sm text-gray-600">
-                  💵 {t("profit")}: <span className="font-bold text-green-600">
-                    {(product.retail_price - product.wholesale_price).toLocaleString()} دج
-                  </span> {t("perPiece")}
+                  💵 {t("profit")}: <span className="font-bold text-green-600">{(product.retail_price - product.wholesale_price).toLocaleString()} دج</span> {t("perPiece")}
                 </p>
               </div>
             </div>
 
-            {/* المخزون */}
             <div className="mb-6">
               <p className="text-sm text-gray-600 mb-2">📦 {t("stock")}</p>
               <div className="flex items-center gap-3">
                 <div className="flex-1 bg-gray-200 rounded-full h-2">
-                  <div
-                    className={`h-2 rounded-full transition-all ${
-                      product.stock_quantity > 10 ? "bg-green-500" : 
-                      product.stock_quantity > 0 ? "bg-yellow-500" : "bg-red-500"
-                    }`}
-                    style={{ width: `${Math.min((product.stock_quantity / 100) * 100, 100)}%` }}
-                  ></div>
+                  <div className={`h-2 rounded-full transition-all ${product.stock_quantity > 10 ? "bg-green-500" : product.stock_quantity > 0 ? "bg-yellow-500" : "bg-red-500"}`} style={{ width: `${Math.min((product.stock_quantity / 100) * 100, 100)}%` }}></div>
                 </div>
-                <p className="text-xl font-bold text-gray-800">
-                  {product.stock_quantity} {t("pieces")}
-                </p>
+                <p className="text-xl font-bold text-gray-800">{product.stock_quantity} {t("pieces")}</p>
               </div>
             </div>
 
-            {/* أزرار التواصل / NotifyButton */}
             <div className="space-y-3">
               {isOutOfStock ? (
                 <>
@@ -211,25 +186,16 @@ export default function ProductDetailsPage() {
                 </>
               ) : (
                 <>
-                  <a
-                    href={`https://wa.me/?text=${encodeURIComponent(`مرحبا، أهتم بمنتجك: ${product.name} بسعر ${product.wholesale_price} دج`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full bg-green-600 text-white text-center py-3 rounded-lg hover:bg-green-700 transition-colors font-bold"
-                  >
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="block w-full bg-green-600 text-white text-center py-3 rounded-lg hover:bg-green-700 transition-colors font-bold">
                     💬 {t("contactWhatsApp")}
                   </a>
-                  <Link
-                    href="/login"
-                    className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition-colors font-bold"
-                  >
+                  <Link href="/login" className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition-colors font-bold">
                     ✉️ {t("contactSeller")}
                   </Link>
                 </>
               )}
             </div>
 
-            {/* معلومات إضافية */}
             <div className="mt-6 pt-6 border-t">
               <h3 className="font-bold text-gray-800 mb-3">{t("additionalInfo")}</h3>
               <ul className="space-y-2 text-sm text-gray-600">
@@ -241,7 +207,7 @@ export default function ProductDetailsPage() {
                 )}
                 <li className="flex items-center gap-2">
                   <span className="text-green-600">✓</span>
-                  <span>{t("minOrder")}</span>
+                  <span>📦 الحد الأدنى للطلب: <strong>{minOrder} قطعة</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="text-green-600">✓</span>
@@ -257,7 +223,6 @@ export default function ProductDetailsPage() {
         </div>
       </div>
 
-      {/* منتجات مشابهة (يمكن تطويرها لاحقاً) */}
       <section className="mt-12">
         <h2 className="text-2xl font-bold text-gray-800 mb-6">{t("relatedProducts")}</h2>
         <p className="text-gray-600">{t("comingSoon")}</p>
